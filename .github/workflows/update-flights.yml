@@ -39,11 +39,19 @@ jobs:
           now_kst = datetime.now(kst)
           date_str = now_kst.strftime("%Y%m%d")
 
-          # 현재 시각 기준 앞뒤 3시간 범위 조회 (HHMM)
-          start_dt = now_kst - timedelta(hours=3)
-          end_dt = now_kst + timedelta(hours=3)
+          # 현재 시각 기준 -30분 ~ +90분 범위로 좁혀 지금 시간대 편 누락 방지
+          start_dt = now_kst - timedelta(minutes=30)
+          end_dt = now_kst + timedelta(minutes=90)
+
+          # 같은 날짜(YYYYMMDD) 내에서 자정을 넘어가지 않도록 보정
+          if start_dt.date() != now_kst.date():
+              start_dt = now_kst.replace(hour=0, minute=0, second=0, microsecond=0)
+          if end_dt.date() != now_kst.date():
+              end_dt = now_kst.replace(hour=23, minute=59, second=0, microsecond=0)
+
           from_time = start_dt.strftime("%H%M")
           to_time = end_dt.strftime("%H%M")
+          print(f"Querying KST window: {from_time} ~ {to_time} on {date_str}")
 
           base_url = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp"
 
