@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-15 23:31:49 KST",
+  "updatedAt": "2026-12-15 23:37:14 KST",
   "date": "20261215",
   "arrivals": [
     {
@@ -628,6 +628,30 @@
       "remark": "도착"
     },
     {
+      "time": "0509",
+      "airline": "아시아나항공",
+      "flightId": "OZ211",
+      "origin": "샌프란시스코",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
+      "time": "0509",
+      "airline": "싱가포르항공",
+      "flightId": "SQ5711",
+      "origin": "샌프란시스코",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
+      "time": "0509",
+      "airline": "타이항공",
+      "flightId": "TG6744",
+      "origin": "샌프란시스코",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
       "time": "0511",
       "airline": "대한항공",
       "flightId": "KE2012",
@@ -671,30 +695,6 @@
       "time": "0511",
       "airline": "버진 애틀랜틱 항공",
       "flightId": "VS5516",
-      "origin": "홍콩",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2303",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G400",
-      "origin": "호찌민",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2305",
-      "airline": "대한항공",
-      "flightId": "KE2006",
-      "origin": "홍콩",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2305",
-      "airline": "델타항공",
-      "flightId": "DL7914",
       "origin": "홍콩",
       "dest": "인천",
       "remark": "도착"
@@ -1414,6 +1414,14 @@
       "remark": "출발"
     },
     {
+      "time": "0739",
+      "airline": "대한항공",
+      "flightId": "KE5619",
+      "origin": "인천",
+      "dest": "마닐라",
+      "remark": "출발"
+    },
+    {
       "time": "0740",
       "airline": "에어부산",
       "flightId": "BX445",
@@ -1446,6 +1454,14 @@
       "remark": "출발"
     },
     {
+      "time": "0746",
+      "airline": "아시아나항공",
+      "flightId": "OZ731",
+      "origin": "인천",
+      "dest": "호찌민",
+      "remark": "출발"
+    },
+    {
       "time": "0747",
       "airline": "아시아나항공",
       "flightId": "OZ743",
@@ -1467,22 +1483,6 @@
       "flightId": "KE5651",
       "origin": "인천",
       "dest": "방콕/수완나품",
-      "remark": "출발"
-    },
-    {
-      "time": "2303",
-      "airline": "진에어",
-      "flightId": "LJ903",
-      "origin": "인천",
-      "dest": "괌",
-      "remark": "출발"
-    },
-    {
-      "time": "2304",
-      "airline": "청도항공",
-      "flightId": "QW902",
-      "origin": "인천",
-      "dest": "칭다오",
       "remark": "출발"
     },
     {
