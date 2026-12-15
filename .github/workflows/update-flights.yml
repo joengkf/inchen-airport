@@ -2,7 +2,7 @@ name: Update Incheon Airport Flights
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
