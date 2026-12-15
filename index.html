@@ -113,6 +113,12 @@
     const RADIUS_NM = 15;
     const ADSB_URL = `https://api.adsb.lol/v2/point/${ICN_LAT}/${ICN_LON}/${RADIUS_NM}`;
 
+    const PROXY_URLS = [
+      (url) => url,
+      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+      (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+    ];
+
     const AIRLINE_MAP = {
       KAL: "대한항공",
       AAR: "아시아나항공",
@@ -209,38 +215,46 @@
     }
 
     async function fetchAdsbFlights() {
-      try {
-        const res = await fetch(`${ADSB_URL}?_=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const rawList = Array.isArray(data.ac) ? data.ac : [];
+      const targetUrl = `${ADSB_URL}?_=${Date.now()}`;
+      let lastError = null;
 
-        const filtered = rawList
-          .filter((ac) => (ac.flight && ac.flight.trim()) || ac.hex)
-          .filter((ac) => {
-            const gs = Number(ac.gs ?? 0);
-            const altRaw = ac.alt_baro;
-            const alt = altRaw === "ground" ? 0 : Number(altRaw ?? 0);
-            return gs > 5 || alt < 12000;
-          })
-          .sort((a, b) => {
-            const ca = classifyAircraft(a);
-            const cb = classifyAircraft(b);
-            if (ca.priority !== cb.priority) return ca.priority - cb.priority;
-            return cb.gs - ca.gs;
-          });
+      for (const makeUrl of PROXY_URLS) {
+        try {
+          const res = await fetch(makeUrl(targetUrl), { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const rawList = Array.isArray(data.ac) ? data.ac : [];
 
-        if (filtered.length > 0) {
-          lastAircraftList = filtered;
+          const filtered = rawList
+            .filter((ac) => (ac.flight && ac.flight.trim()) || ac.hex)
+            .filter((ac) => {
+              const gs = Number(ac.gs ?? 0);
+              const altRaw = ac.alt_baro;
+              const alt = altRaw === "ground" ? 0 : Number(altRaw ?? 0);
+              return gs > 5 || alt < 12000;
+            })
+            .sort((a, b) => {
+              const ca = classifyAircraft(a);
+              const cb = classifyAircraft(b);
+              if (ca.priority !== cb.priority) return ca.priority - cb.priority;
+              return cb.gs - ca.gs;
+            });
+
+          if (filtered.length > 0) {
+            lastAircraftList = filtered;
+          }
+          renderAircraft(filtered.length > 0 ? filtered : lastAircraftList);
+          return;
+        } catch (err) {
+          lastError = err;
         }
-        renderAircraft(filtered.length > 0 ? filtered : lastAircraftList);
-      } catch (err) {
-        if (lastAircraftList.length > 0) {
-          renderAircraft(lastAircraftList);
-        } else {
-          document.getElementById("flight-ticker").innerHTML =
-            `<span class="flight-item">ADS-B 연결 확인 중 (${err.message})</span>`;
-        }
+      }
+
+      if (lastAircraftList.length > 0) {
+        renderAircraft(lastAircraftList);
+      } else {
+        document.getElementById("flight-ticker").innerHTML =
+          `<span class="flight-item">ADS-B 연결 확인 중 (${lastError ? lastError.message : "차단됨"})</span>`;
       }
     }
 
