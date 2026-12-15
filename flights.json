@@ -1,16 +1,8 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-16 00:36:26 KST",
+  "updatedAt": "2026-12-16 00:42:36 KST",
   "date": "20261216",
   "arrivals": [
-    {
-      "time": "0006",
-      "airline": "제주항공",
-      "flightId": "7C8404",
-      "origin": "칭다오",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "time": "0022",
       "airline": "캐세이퍼시픽항공",
@@ -802,17 +794,17 @@
       "origin": "다낭",
       "dest": "인천",
       "remark": "도착"
+    },
+    {
+      "time": "0524",
+      "airline": "에어캐나다",
+      "flightId": "AC6301",
+      "origin": "다낭",
+      "dest": "인천",
+      "remark": "도착"
     }
   ],
   "departures": [
-    {
-      "time": "0008",
-      "airline": "베트남항공",
-      "flightId": "VN433Y",
-      "origin": "인천",
-      "dest": "다낭",
-      "remark": "출발"
-    },
     {
       "time": "0013",
       "airline": "썬푸꾸옥항공",
@@ -1601,6 +1593,14 @@
       "time": "0824",
       "airline": "델타항공",
       "flightId": "DL7885",
+      "origin": "인천",
+      "dest": "신 울란바타르",
+      "remark": "출발"
+    },
+    {
+      "time": "0824",
+      "airline": "몽골항공",
+      "flightId": "OM5302",
       "origin": "인천",
       "dest": "신 울란바타르",
       "remark": "출발"
