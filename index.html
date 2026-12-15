@@ -24,8 +24,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
-      gap: 12px;
+      padding: 0 16px;
+      gap: 14px;
       border-top: 3px solid #00b8ff;
       font-size: 16px;
       z-index: 9999;
@@ -33,7 +33,8 @@
     .hud-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      margin-right: 14px;
       flex-shrink: 0;
     }
     .live-badge {
@@ -49,15 +50,16 @@
       font-weight: 700;
       font-size: 17px;
       color: #7dd3fc;
+      margin-right: 10px;
     }
     .mode-badge {
       background: #0284c7;
       color: #fff;
       font-weight: 700;
       font-size: 14px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 4px;
-      min-width: 106px;
+      min-width: 108px;
       text-align: center;
       flex-shrink: 0;
     }
@@ -69,15 +71,15 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       overflow: hidden;
       white-space: nowrap;
     }
     .flight-item {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding-right: 14px;
+      gap: 10px;
+      padding-right: 16px;
       border-right: 1px solid rgba(255,255,255,0.25);
       font-size: 15px;
     }
@@ -88,6 +90,10 @@
     .flight-no {
       color: #fde047;
       font-weight: 700;
+    }
+    .aircraft-type {
+      color: #cbd5e1;
+      font-weight: 600;
     }
     .hud-clock {
       font-weight: 700;
@@ -150,6 +156,23 @@
       return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
+    function pickAircraftType(item) {
+      const candidates = [
+        item.aircraft,
+        item.aircraftType,
+        item.acType,
+        item.equipment,
+        item.model,
+        item.fleet
+      ];
+      for (const c of candidates) {
+        if (c !== undefined && c !== null && String(c).trim() !== "") {
+          return String(c).trim();
+        }
+      }
+      return "";
+    }
+
     function pickThreeAroundNow(list, nowHhmm) {
       if (!Array.isArray(list) || list.length === 0) return [];
       const tagged = list.map((item) => ({
@@ -200,13 +223,15 @@
       }
 
       ticker.innerHTML = picked.map((item) => {
+        const acType = pickAircraftType(item);
         const route = isDep
-          ? `${item.origin || "인천"}→${item.dest || ""}`
-          : `${item.origin || ""}→${item.dest || "인천"}`;
+          ? `${item.origin || "인천"}-${item.dest || ""}`
+          : `${item.origin || ""}-${item.dest || "인천"}`;
 
         return `
           <span class="flight-item">
             <span class="flight-no">${item.flightId || ""}</span>
+            ${acType ? `<span class="aircraft-type">${acType}</span>` : ""}
             <span>${item.airline || ""}</span>
             <span>${route}</span>
             <span>${formatHhmm(item._time)}</span>
