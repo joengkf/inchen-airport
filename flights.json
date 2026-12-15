@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-15 23:44:06 KST",
+  "updatedAt": "2026-12-15 23:59:22 KST",
   "date": "20261215",
   "arrivals": [
     {
@@ -652,6 +652,38 @@
       "remark": "도착"
     },
     {
+      "time": "0509",
+      "airline": "유나이티드항공",
+      "flightId": "UA7290",
+      "origin": "샌프란시스코",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
+      "time": "0510",
+      "airline": "아시아나항공",
+      "flightId": "OZ704",
+      "origin": "마닐라",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
+      "time": "0510",
+      "airline": "대한항공",
+      "flightId": "KE5622",
+      "origin": "마닐라",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
+      "time": "0510",
+      "airline": "비엣젯항공",
+      "flightId": "VJ962",
+      "origin": "하노이",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
       "time": "0511",
       "airline": "대한항공",
       "flightId": "KE2012",
@@ -696,38 +728,6 @@
       "airline": "버진 애틀랜틱 항공",
       "flightId": "VS5516",
       "origin": "홍콩",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2315",
-      "airline": "에티오피아항공",
-      "flightId": "ET673",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2315",
-      "airline": "전일본공수",
-      "flightId": "NH5341",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2315",
-      "airline": "진에어",
-      "flightId": "LJ272",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2323",
-      "airline": "타이거에어 타이완",
-      "flightId": "IT602",
-      "origin": "타이베이",
       "dest": "인천",
       "remark": "도착"
     },
@@ -1342,6 +1342,14 @@
       "remark": "출발"
     },
     {
+      "time": "0730",
+      "airline": "필리핀항공",
+      "flightId": "PR401",
+      "origin": "인천",
+      "dest": "마닐라",
+      "remark": "출발"
+    },
+    {
       "time": "0732",
       "airline": "비엣젯항공",
       "flightId": "VJ925",
@@ -1462,6 +1470,14 @@
       "remark": "출발"
     },
     {
+      "time": "0746",
+      "airline": "에티하드 항공",
+      "flightId": "EY8474",
+      "origin": "인천",
+      "dest": "호찌민",
+      "remark": "출발"
+    },
+    {
       "time": "0747",
       "airline": "아시아나항공",
       "flightId": "OZ743",
@@ -1486,27 +1502,11 @@
       "remark": "출발"
     },
     {
-      "time": "2321",
-      "airline": "이스타항공",
-      "flightId": "ZE561",
+      "time": "0823",
+      "airline": "에어아시아 버하드",
+      "flightId": "AK621",
       "origin": "인천",
-      "dest": "나트랑",
-      "remark": "출발"
-    },
-    {
-      "time": "2328",
-      "airline": "에미레이트항공",
-      "flightId": "EK323",
-      "origin": "인천",
-      "dest": "두바이",
-      "remark": "출발"
-    },
-    {
-      "time": "2328",
-      "airline": "대한항공",
-      "flightId": "KE5951",
-      "origin": "인천",
-      "dest": "두바이",
+      "dest": "쿠알라룸푸르",
       "remark": "출발"
     },
     {
