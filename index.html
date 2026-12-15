@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICN 인천공항 실시간 ADS-B HUD</title>
+  <title>ICN 인천공항 스케줄 HUD</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -77,12 +77,16 @@
     .flight-item:last-child {
       border-right: none;
     }
-    .callsign {
+    .flight-no {
       color: #fde047;
       font-weight: 700;
     }
-    .status-tag {
+    .status-dep {
       color: #86efac;
+      font-weight: 700;
+    }
+    .status-arr {
+      color: #93c5fd;
       font-weight: 700;
     }
     .hud-clock {
@@ -98,171 +102,128 @@
   <div id="incheon-hud-bar">
     <div class="hud-left">
       <span class="live-badge">LIVE</span>
-      <span class="airport-title">ICN ADS-B</span>
-      <span id="hud-mode" class="mode-badge">활주로/이착륙</span>
+      <span class="airport-title">ICN 인천공항</span>
+      <span id="hud-mode" class="mode-badge">DEPARTURE</span>
     </div>
     <div id="flight-ticker" class="flight-ticker">
-      <span class="flight-item">인천공항 주변 실시간 ADS-B 수신 대기 중...</span>
+      <span class="flight-item">인천공항 스케줄(flights.json) 불러오는 중...</span>
     </div>
     <div id="hud-clock" class="hud-clock">--:--:-- KST</div>
   </div>
 
   <script>
-    const ICN_LAT = 37.4602;
-    const ICN_LON = 126.4407;
-    const RADIUS_NM = 15;
-    const ADSB_URL = `https://api.adsb.lol/v2/point/${ICN_LAT}/${ICN_LON}/${RADIUS_NM}`;
+    const FLIGHTS_URL = "./flights.json";
+    let lastPayload = null;
 
-    const PROXY_URLS = [
-      (url) => url,
-      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-      (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
-    ];
-
-    const AIRLINE_MAP = {
-      KAL: "대한항공",
-      AAR: "아시아나항공",
-      JJA: "제주항공",
-      TWB: "티웨이항공",
-      JNA: "진에어",
-      ABL: "에어부산",
-      ASV: "에어서울",
-      EOK: "이스타항공",
-      CKS: "칼리타에어",
-      GTI: "아틀라스항공",
-      UPS: "UPS항공",
-      FDX: "페덱스",
-      BOX: "에어로로직",
-      NCA: "일본화물항공",
-      CAO: "에어차이나카고",
-      ANA: "전일본공수",
-      JAL: "일본항공",
-      CPA: "캐세이퍼시픽",
-      SIA: "싱가포르항공",
-      UAE: "에미레이트항공",
-      QTR: "카타르항공",
-      ETH: "에티오피아항공",
-      DAL: "델타항공",
-      UAL: "유나이티드항공",
-      AAL: "아메리칸항공"
-    };
-
-    let lastAircraftList = [];
-
-    function updateClock() {
+    function getNowKstParts() {
       const now = new Date();
-      const kstText = now.toLocaleTimeString("ko-KR", {
+      const parts = new Intl.DateTimeFormat("ko-KR", {
         timeZone: "Asia/Seoul",
         hour12: false,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit"
-      });
-      document.getElementById("hud-clock").textContent = `${kstText} KST`;
+      }).formatToParts(now);
+
+      const map = {};
+      for (const p of parts) map[p.type] = p.value;
+
+      const hh = Number(map.hour || 0);
+      const mm = Number(map.minute || 0);
+      const ss = map.second || "00";
+      return {
+        hhmm: String(hh).padStart(2, "0") + String(mm).padStart(2, "0"),
+        clockText: `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${ss} KST`
+      };
     }
 
-    function getAirlineName(callsign) {
-      if (!callsign) return "미상";
-      const clean = callsign.trim().toUpperCase();
-      const prefix3 = clean.slice(0, 3);
-      if (AIRLINE_MAP[prefix3]) return AIRLINE_MAP[prefix3];
-      return clean;
+    function updateClock() {
+      const { clockText } = getNowKstParts();
+      document.getElementById("hud-clock").textContent = clockText;
     }
 
-    function classifyAircraft(ac) {
-      const gs = Number(ac.gs ?? 0);
-      const baroRate = Number(ac.baro_rate ?? ac.geom_rate ?? 0);
-      const altRaw = ac.alt_baro;
-      const alt = altRaw === "ground" ? 0 : Number(altRaw ?? 0);
-
-      if (altRaw === "ground" || (alt < 300 && gs > 15 && gs < 130)) {
-        return { label: "활주로/지상이동", priority: 1, gs, alt };
-      }
-      if (baroRate > 400 || (alt < 6000 && gs >= 130 && baroRate >= 0)) {
-        return { label: "이륙/상승중", priority: 2, gs, alt };
-      }
-      if (baroRate < -300 || (alt < 5000 && baroRate < 0)) {
-        return { label: "접근/착륙중", priority: 3, gs, alt };
-      }
-      return { label: "인근비행", priority: 4, gs, alt };
+    function formatHhmm(t) {
+      const s = String(t || "").padStart(4, "0");
+      return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
-    function renderAircraft(list) {
+    // 현재 시각(HHMM) 기준으로 직전~다가오는 편을 우선 정렬
+    function pickUpcoming(list, nowHhmm, kind) {
+      if (!Array.isArray(list) || list.length === 0) return [];
+      const tagged = list.map((item) => ({
+        ...item,
+        _kind: kind,
+        _time: String(item.time || "0000").padStart(4, "0")
+      }));
+
+      const upcoming = tagged.filter((x) => x._time >= nowHhmm).sort((a, b) => a._time.localeCompare(b._time));
+      const earlier = tagged.filter((x) => x._time < nowHhmm).sort((a, b) => b._time.localeCompare(a._time));
+
+      // 직전 편 1편 + 다가오는 편 위주
+      return [...earlier.slice(0, 1), ...upcoming].slice(0, 6);
+    }
+
+    function renderSchedule(payload) {
       const ticker = document.getElementById("flight-ticker");
-      if (!list || list.length === 0) {
-        ticker.innerHTML = `<span class="flight-item">반경 15NM 내 활성 항공기 없음</span>`;
+      const modeBadge = document.getElementById("hud-mode");
+      const { hhmm } = getNowKstParts();
+
+      const depList = pickUpcoming(payload.departures, hhmm, "DEPARTURE");
+      const arrList = pickUpcoming(payload.arrivals, hhmm, "ARRIVAL");
+
+      // 출발/도착을 섞어서 시간순으로 3편 표시 (출발 위주)
+      const combined = [...depList.slice(0, 2), ...arrList.slice(0, 2)]
+        .sort((a, b) => a._time.localeCompare(b._time))
+        .slice(0, 3);
+
+      if (combined.length === 0) {
+        ticker.innerHTML = `<span class="flight-item">표시할 스케줄이 없습니다.</span>`;
         return;
       }
 
-      const top3 = list.slice(0, 3);
-      ticker.innerHTML = top3.map((ac) => {
-        const callsign = (ac.flight || ac.hex || "UNKNOWN").trim();
-        const airline = getAirlineName(callsign);
-        const typeCode = ac.t ? `(${ac.t})` : "";
-        const info = classifyAircraft(ac);
-        const altText = ac.alt_baro === "ground" ? "GND" : `${Math.round(info.alt)}ft`;
-        const gsText = `${Math.round(info.gs)}kt`;
+      const leadKind = combined[0]._kind;
+      modeBadge.textContent = leadKind;
+
+      ticker.innerHTML = combined.map((item) => {
+        const isDep = item._kind === "DEPARTURE";
+        const badgeText = isDep ? "DEPARTURE" : "ARRIVAL";
+        const badgeCls = isDep ? "status-dep" : "status-arr";
+        const route = isDep ? `${item.origin || "인천"}→${item.dest || ""}` : `${item.origin || ""}→${item.dest || "인천"}`;
 
         return `
           <span class="flight-item">
-            <span class="callsign">${callsign}</span>
-            <span>${airline}${typeCode}</span>
-            <span class="status-tag">[${info.label}]</span>
-            <span>${altText} / ${gsText}</span>
+            <span class="${badgeCls}">[${badgeText}]</span>
+            <span class="flight-no">${item.flightId || ""}</span>
+            <span>${item.airline || ""}</span>
+            <span>${route}</span>
+            <span>${formatHhmm(item._time)}</span>
           </span>
         `;
       }).join("");
     }
 
-    async function fetchAdsbFlights() {
-      const targetUrl = `${ADSB_URL}?_=${Date.now()}`;
-      let lastError = null;
-
-      for (const makeUrl of PROXY_URLS) {
-        try {
-          const res = await fetch(makeUrl(targetUrl), { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const rawList = Array.isArray(data.ac) ? data.ac : [];
-
-          const filtered = rawList
-            .filter((ac) => (ac.flight && ac.flight.trim()) || ac.hex)
-            .filter((ac) => {
-              const gs = Number(ac.gs ?? 0);
-              const altRaw = ac.alt_baro;
-              const alt = altRaw === "ground" ? 0 : Number(altRaw ?? 0);
-              return gs > 5 || alt < 12000;
-            })
-            .sort((a, b) => {
-              const ca = classifyAircraft(a);
-              const cb = classifyAircraft(b);
-              if (ca.priority !== cb.priority) return ca.priority - cb.priority;
-              return cb.gs - ca.gs;
-            });
-
-          if (filtered.length > 0) {
-            lastAircraftList = filtered;
-          }
-          renderAircraft(filtered.length > 0 ? filtered : lastAircraftList);
-          return;
-        } catch (err) {
-          lastError = err;
+    async function loadFlights() {
+      try {
+        const res = await fetch(`${FLIGHTS_URL}?_=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        lastPayload = data;
+        renderSchedule(data);
+      } catch (err) {
+        if (lastPayload) {
+          renderSchedule(lastPayload);
+        } else {
+          document.getElementById("flight-ticker").innerHTML =
+            `<span class="flight-item">flights.json 연결 확인 중 (${err.message})</span>`;
         }
-      }
-
-      if (lastAircraftList.length > 0) {
-        renderAircraft(lastAircraftList);
-      } else {
-        document.getElementById("flight-ticker").innerHTML =
-          `<span class="flight-item">ADS-B 연결 확인 중 (${lastError ? lastError.message : "차단됨"})</span>`;
       }
     }
 
     updateClock();
     setInterval(updateClock, 1000);
 
-    fetchAdsbFlights();
-    setInterval(fetchAdsbFlights, 3000);
+    loadFlights();
+    setInterval(loadFlights, 10000);
   </script>
 </body>
 </html>
