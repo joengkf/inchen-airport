@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-15 23:19:32 KST",
+  "updatedAt": "2026-12-15 23:21:39 KST",
   "date": "20261215",
   "arrivals": [
     {
@@ -596,6 +596,14 @@
       "remark": "도착"
     },
     {
+      "time": "0500",
+      "airline": "이스타항공",
+      "flightId": "ZE872",
+      "origin": "상하이/푸동",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
       "time": "0501",
       "airline": "대한항공",
       "flightId": "KE048",
@@ -604,58 +612,50 @@
       "remark": "도착"
     },
     {
-      "time": "2249",
-      "airline": "대한항공",
-      "flightId": "KE782",
-      "origin": "후쿠오카",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2249",
-      "airline": "KLM네덜란드항공",
-      "flightId": "KL4259",
-      "origin": "후쿠오카",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "time": "2249",
+      "time": "0501",
       "airline": "델타항공",
-      "flightId": "DL7798",
-      "origin": "후쿠오카",
+      "flightId": "DL6792",
+      "origin": "시애틀/타코마",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "time": "2249",
-      "airline": "몽골항공",
-      "flightId": "OM6712",
-      "origin": "후쿠오카",
+      "time": "0506",
+      "airline": "에어프레미아",
+      "flightId": "YP104",
+      "origin": "로스앤젤레스",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "time": "2249",
-      "airline": "버진 애틀랜틱 항공",
-      "flightId": "VS5544",
-      "origin": "후쿠오카",
+      "time": "0511",
+      "airline": "대한항공",
+      "flightId": "KE2012",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "time": "2249",
-      "airline": "아시아나항공",
-      "flightId": "OZ9874",
-      "origin": "후쿠오카",
+      "time": "0511",
+      "airline": "에어캐나다",
+      "flightId": "AC6299",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "time": "2249",
-      "airline": "일본항공",
-      "flightId": "JL5225",
-      "origin": "후쿠오카",
+      "time": "0511",
+      "airline": "알래스카 항공",
+      "flightId": "AS7816",
+      "origin": "홍콩",
+      "dest": "인천",
+      "remark": "도착"
+    },
+    {
+      "time": "0511",
+      "airline": "델타항공",
+      "flightId": "DL7774",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": "도착"
     },
@@ -1390,6 +1390,22 @@
       "remark": "출발"
     },
     {
+      "time": "0739",
+      "airline": "진에어",
+      "flightId": "LJ289",
+      "origin": "인천",
+      "dest": "나고야",
+      "remark": "출발"
+    },
+    {
+      "time": "0739",
+      "airline": "대한항공",
+      "flightId": "KE5079",
+      "origin": "인천",
+      "dest": "나고야",
+      "remark": "출발"
+    },
+    {
       "time": "0740",
       "airline": "에어부산",
       "flightId": "BX445",
@@ -1406,27 +1422,11 @@
       "remark": "출발"
     },
     {
-      "time": "2250",
-      "airline": "중국남방항공",
-      "flightId": "CZ676",
+      "time": "0740",
+      "airline": "진에어",
+      "flightId": "LJ211",
       "origin": "인천",
-      "dest": "다롄(대련)",
-      "remark": "출발"
-    },
-    {
-      "time": "2250",
-      "airline": "대한항공",
-      "flightId": "KE075",
-      "origin": "인천",
-      "dest": "밴쿠버",
-      "remark": "출발"
-    },
-    {
-      "time": "2250",
-      "airline": "웨스트젯",
-      "flightId": "WS6059",
-      "origin": "인천",
-      "dest": "밴쿠버",
+      "dest": "도쿄/나리타",
       "remark": "출발"
     },
     {
