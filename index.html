@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICN 인천공항 실시간 운항 HUD</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* 하단 고정 슬림 단일 라인 HUD 바 */
+    #incheon-hud-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 62px;
+      background: linear-gradient(90deg, rgba(8, 15, 30, 0.96) 0%, rgba(12, 22, 42, 0.95) 50%, rgba(8, 15, 30, 0.96) 100%);
+      border-top: 2px solid #00e5ff;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: #f8fafc;
+      z-index: 9999;
+    }
+
+    /* 좌측: 빨간색 사각 LIVE 배지 + 큼직한 ICN 인천공항 */
+    .hud-left {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 20px;
+      border-right: 1px solid rgba(0, 229, 255, 0.28);
+      height: 40px;
+    }
+
+    .live-badge {
+      background-color: #e60012;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.8px;
+      line-height: 1.15;
+      box-shadow: 0 0 10px rgba(230, 0, 18, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .airport-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    /* 중앙: 도착/출발 배지 + 최근 3편 가로 나열 */
+    .hud-center {
+      flex-grow: 1;
+      height: 100%;
+      margin: 0 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .flight-slide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .flight-slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .flight-slide.hidden {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .dir-badge {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: -0.2px;
+    }
+
+    .dir-badge.arr {
+      background: linear-gradient(90deg, #00b4d8, #00e5ff);
+      color: #04101f;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    .dir-badge.dep {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #1a1003;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .flight-list {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 16px;
+      overflow: hidden;
+    }
+
+    .flight-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .f-time {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .f-time.arr { color: #00e5ff; }
+    .f-time.dep { color: #fbbf24; }
+
+    .f-airline {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .f-id {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .f-route {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .f-rmk {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .f-rmk.arr { color: #38bdf8; }
+    .f-rmk.dep { color: #facc15; }
+
+    .divider {
+      color: rgba(148, 163, 184, 0.4);
+      font-weight: 300;
+    }
+
+    /* 우측: 큼직한 실시간 KST 시계 */
+    .hud-right {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-left: 20px;
+      border-left: 1px solid rgba(0, 229, 255, 0.28);
+      height: 40px;
+    }
+
+    .hud-clock {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 23px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+    }
+
+    .hud-clock-unit {
+      font-size: 15px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-left: 6px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="incheon-hud-bar">
+    <!-- 좌측: 빨간색 사각 LIVE 배지 + ICN 인천공항 -->
+    <div class="hud-left">
+      <span class="live-badge">LIVE</span>
+      <span class="airport-title">ICN 인천공항</span>
+    </div>
+
+    <!-- 중앙: 도착 3편 ↔ 출발 3편 자동 전환 -->
+    <div class="hud-center">
+      <!-- 도착 슬라이드 -->
+      <div id="slide-arr" class="flight-slide active">
+        <span class="dir-badge arr">▼ 도착 ARRIVAL (최근 3편)</span>
+        <div id="list-arr" class="flight-list">운항 정보를 불러오는 중...</div>
+      </div>
+
+      <!-- 출발 슬라이드 -->
+      <div id="slide-dep" class="flight-slide hidden">
+        <span class="dir-badge dep">▲ 출발 DEPARTURE (최근 3편)</span>
+        <div id="list-dep" class="flight-list">운항 정보를 불러오는 중...</div>
+      </div>
+    </div>
+
+    <!-- 우측: 큼직한 실시간 KST 시계 -->
+    <div class="hud-right">
+      <span class="hud-clock" id="hud-clock">--:--:--</span>
+      <span class="hud-clock-unit">KST</span>
+    </div>
+  </div>
+
+  <script>
+    // 실시간 한국 표준시(KST) 시계 업데이트
+    function updateClock() {
+      const now = new Date();
+      const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const hh = String(kst.getHours()).padStart(2, "0");
+      const mm = String(kst.getMinutes()).padStart(2, "0");
+      const ss = String(kst.getSeconds()).padStart(2, "0");
+      document.getElementById("hud-clock").textContent = `${hh}:${mm}:${ss}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 7초마다 도착 3편 ↔ 출발 3편 부드럽게 교대
+    let showArrival = true;
+    setInterval(() => {
+      showArrival = !showArrival;
+      const arrEl = document.getElementById("slide-arr");
+      const depEl = document.getElementById("slide-dep");
+      if (showArrival) {
+        arrEl.classList.replace("hidden", "active");
+        depEl.classList.replace("active", "hidden");
+      } else {
+        depEl.classList.replace("hidden", "active");
+        arrEl.classList.replace("active", "hidden");
+      }
+    }, 7000);
+
+    function formatTime(t) {
+      if (!t || t.length < 4) return t || "";
+      return `${t.slice(0, 2)}:${t.slice(2, 4)}`;
+    }
+
+    function cleanAirportName(name) {
+      if (!name) return "";
+      return name.replace("서울/", "").trim();
+    }
+
+    // 현재 시각 기준 가장 가까운 최근/예정 3편 선별
+    function pickRecentThree(list) {
+      if (!Array.isArray(list) || list.length === 0) return [];
+      const now = new Date();
+      const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const curHHMM = String(kst.getHours()).padStart(2, "0") + String(kst.getMinutes()).padStart(2, "0");
+
+      const upcoming = list.filter(f => (f.time || "0000") >= curHHMM);
+      if (upcoming.length >= 3) return upcoming.slice(0, 3);
+      return list.slice(-3);
+    }
+
+    function renderFlights(items, mode) {
+      if (!items || items.length === 0) {
+        return `<span style="color:#94a3b8;">조회된 운항 스케줄이 없습니다.</span>`;
+      }
+      return items.map(f => {
+        const timeStr = formatTime(f.time);
+        const origin = cleanAirportName(f.origin || (mode === "dep" ? "인천" : ""));
+        const dest = cleanAirportName(f.dest || (mode === "arr" ? "인천" : ""));
+        const rmk = f.remark ? `<span class="f-rmk ${mode}">[${f.remark}]</span>` : "";
+        return `
+          <span class="flight-item">
+            <span class="f-time ${mode}">${timeStr}</span>
+            <span class="f-airline">${f.airline}</span>
+            <span class="f-id">${f.flightId}</span>
+            <span class="f-route">(${origin}→${dest})</span>
+            ${rmk}
+          </span>
+        `;
+      }).join('<span class="divider">|</span>');
+    }
+
+    async function loadIncheonFlights() {
+      try {
+        const res = await fetch(`./flights.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const arr3 = pickRecentThree(data.arrivals || []);
+        const dep3 = pickRecentThree(data.departures || []);
+
+        document.getElementById("list-arr").innerHTML = renderFlights(arr3, "arr");
+        document.getElementById("list-dep").innerHTML = renderFlights(dep3, "dep");
+      } catch (err) {
+        document.getElementById("list-arr").textContent = `데이터 로드 오류 (${err.message})`;
+        document.getElementById("list-dep").textContent = `데이터 로드 오류 (${err.message})`;
+      }
+    }
+
+    loadIncheonFlights();
+    setInterval(loadIncheonFlights, 60000);
+  </script>
+</body>
+</html>
