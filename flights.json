@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-15 23:14:16 KST",
+  "updatedAt": "2026-12-15 23:18:04 KST",
   "date": "20261215",
   "arrivals": [
     {
@@ -596,10 +596,10 @@
       "remark": "도착"
     },
     {
-      "time": "2247",
-      "airline": "이스타항공",
-      "flightId": "ZE608",
-      "origin": "도쿄/나리타",
+      "time": "0501",
+      "airline": "대한항공",
+      "flightId": "KE048",
+      "origin": "시애틀/타코마",
       "dest": "인천",
       "remark": "도착"
     },
@@ -1286,6 +1286,22 @@
       "remark": "출발"
     },
     {
+      "time": "0721",
+      "airline": "피치항공",
+      "flightId": "MM712",
+      "origin": "인천",
+      "dest": "오사카/ 간사이",
+      "remark": "출발"
+    },
+    {
+      "time": "0722",
+      "airline": "에어아시아 버하드",
+      "flightId": "AK1624",
+      "origin": "인천",
+      "dest": "코타키나발루",
+      "remark": "출발"
+    },
+    {
       "time": "0724",
       "airline": "에어서울",
       "flightId": "RS301",
@@ -1374,35 +1390,19 @@
       "remark": "출발"
     },
     {
-      "time": "2245",
-      "airline": "젯스타",
-      "flightId": "JQ048",
+      "time": "0740",
+      "airline": "에어부산",
+      "flightId": "BX445",
       "origin": "인천",
-      "dest": "시드니",
+      "dest": "후쿠오카",
       "remark": "출발"
     },
     {
-      "time": "2245",
-      "airline": "핀에어",
-      "flightId": "AY6439",
+      "time": "0740",
+      "airline": "아시아나항공",
+      "flightId": "OZ9576",
       "origin": "인천",
-      "dest": "시드니",
-      "remark": "출발"
-    },
-    {
-      "time": "2245",
-      "airline": "콴타스항공",
-      "flightId": "QF5508",
-      "origin": "인천",
-      "dest": "시드니",
-      "remark": "출발"
-    },
-    {
-      "time": "2247",
-      "airline": "피치항공",
-      "flightId": "MM808",
-      "origin": "인천",
-      "dest": "도쿄/하네다",
+      "dest": "후쿠오카",
       "remark": "출발"
     },
     {
