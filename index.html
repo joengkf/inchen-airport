@@ -18,61 +18,62 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 46px;
+      height: 58px;
       background: rgba(12, 16, 24, 0.94);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
-      gap: 12px;
-      border-top: 2px solid #00b8ff;
-      font-size: 14px;
+      padding: 0 18px;
+      gap: 16px;
+      border-top: 3px solid #00b8ff;
+      font-size: 18px;
       z-index: 9999;
     }
     .hud-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
     .live-badge {
       background: #e11d48;
       color: #fff;
       font-weight: 700;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 3px;
+      font-size: 15px;
+      padding: 4px 10px;
+      border-radius: 4px;
       letter-spacing: 0.5px;
     }
     .airport-title {
       font-weight: 700;
+      font-size: 19px;
       color: #7dd3fc;
     }
     .mode-badge {
       background: #0284c7;
       color: #fff;
       font-weight: 700;
-      font-size: 12px;
-      padding: 3px 8px;
-      border-radius: 3px;
+      font-size: 15px;
+      padding: 4px 10px;
+      border-radius: 4px;
       flex-shrink: 0;
     }
     .flight-ticker {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       overflow: hidden;
       white-space: nowrap;
     }
     .flight-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding-right: 14px;
-      border-right: 1px solid rgba(255,255,255,0.2);
-      font-size: 13px;
+      gap: 8px;
+      padding-right: 18px;
+      border-right: 1px solid rgba(255,255,255,0.25);
+      font-size: 17px;
     }
     .flight-item:last-child {
       border-right: none;
@@ -91,7 +92,7 @@
     }
     .hud-clock {
       font-weight: 700;
-      font-size: 14px;
+      font-size: 18px;
       color: #f8fafc;
       flex-shrink: 0;
       font-variant-numeric: tabular-nums;
@@ -147,7 +148,6 @@
       return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
-    // 현재 시각(HHMM) 기준으로 직전~다가오는 편을 우선 정렬
     function pickUpcoming(list, nowHhmm, kind) {
       if (!Array.isArray(list) || list.length === 0) return [];
       const tagged = list.map((item) => ({
@@ -159,7 +159,6 @@
       const upcoming = tagged.filter((x) => x._time >= nowHhmm).sort((a, b) => a._time.localeCompare(b._time));
       const earlier = tagged.filter((x) => x._time < nowHhmm).sort((a, b) => b._time.localeCompare(a._time));
 
-      // 직전 편 1편 + 다가오는 편 위주
       return [...earlier.slice(0, 1), ...upcoming].slice(0, 6);
     }
 
@@ -171,7 +170,6 @@
       const depList = pickUpcoming(payload.departures, hhmm, "DEPARTURE");
       const arrList = pickUpcoming(payload.arrivals, hhmm, "ARRIVAL");
 
-      // 출발/도착을 섞어서 시간순으로 3편 표시 (출발 위주)
       const combined = [...depList.slice(0, 2), ...arrList.slice(0, 2)]
         .sort((a, b) => a._time.localeCompare(b._time))
         .slice(0, 3);
