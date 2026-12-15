@@ -221,13 +221,13 @@
     <div class="hud-center">
       <!-- 도착 슬라이드 -->
       <div id="slide-arr" class="flight-slide active">
-        <span class="dir-badge arr">▼ 도착 ARRIVAL (최근 3편)</span>
+        <span class="dir-badge arr">▼ 도착 ARRIVAL (인접 3편)</span>
         <div id="list-arr" class="flight-list">운항 정보를 불러오는 중...</div>
       </div>
 
       <!-- 출발 슬라이드 -->
       <div id="slide-dep" class="flight-slide hidden">
-        <span class="dir-badge dep">▲ 출발 DEPARTURE (최근 3편)</span>
+        <span class="dir-badge dep">▲ 출발 DEPARTURE (인접 3편)</span>
         <div id="list-dep" class="flight-list">운항 정보를 불러오는 중...</div>
       </div>
     </div>
@@ -240,10 +240,14 @@
   </div>
 
   <script>
+    function getNowKST() {
+      const now = new Date();
+      return new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+    }
+
     // 실시간 한국 표준시(KST) 시계 업데이트
     function updateClock() {
-      const now = new Date();
-      const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const kst = getNowKST();
       const hh = String(kst.getHours()).padStart(2, "0");
       const mm = String(kst.getMinutes()).padStart(2, "0");
       const ss = String(kst.getSeconds()).padStart(2, "0");
@@ -267,9 +271,19 @@
       }
     }, 7000);
 
+    function parseMinutes(t) {
+      const digits = String(t || "").replace(/[^0-9]/g, "");
+      if (digits.length < 4) return null;
+      const hh = parseInt(digits.slice(0, 2), 10);
+      const mm = parseInt(digits.slice(2, 4), 10);
+      if (Number.isNaN(hh) || Number.isNaN(mm) || hh > 23 || mm > 59) return null;
+      return hh * 60 + mm;
+    }
+
     function formatTime(t) {
-      if (!t || t.length < 4) return t || "";
-      return `${t.slice(0, 2)}:${t.slice(2, 4)}`;
+      const digits = String(t || "").replace(/[^0-9]/g, "");
+      if (digits.length < 4) return t || "";
+      return `${digits.slice(0, 2)}:${digits.slice(2, 4)}`;
     }
 
     function cleanAirportName(name) {
@@ -277,16 +291,27 @@
       return name.replace("서울/", "").trim();
     }
 
-    // 현재 시각 기준 가장 가까운 최근/예정 3편 선별
+    function circularMinuteDiff(aMin, bMin) {
+      let diff = Math.abs(aMin - bMin);
+      if (diff > 720) diff = 1440 - diff;
+      return diff;
+    }
+
+    // 현재 KST 시각과 시간 차이가 가장 적은 3편을 선별 후 시각순 정렬
     function pickRecentThree(list) {
       if (!Array.isArray(list) || list.length === 0) return [];
-      const now = new Date();
-      const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
-      const curHHMM = String(kst.getHours()).padStart(2, "0") + String(kst.getMinutes()).padStart(2, "0");
+      const kst = getNowKST();
+      const nowMin = kst.getHours() * 60 + kst.getMinutes();
 
-      const upcoming = list.filter(f => (f.time || "0000") >= curHHMM);
-      if (upcoming.length >= 3) return upcoming.slice(0, 3);
-      return list.slice(-3);
+      const valid = list
+        .map(f => ({ item: f, min: parseMinutes(f.time) }))
+        .filter(x => x.min !== null);
+
+      if (valid.length === 0) return list.slice(0, 3);
+
+      valid.sort((a, b) => circularMinuteDiff(a.min, nowMin) - circularMinuteDiff(b.min, nowMin));
+      const nearestThree = valid.slice(0, 3).sort((a, b) => a.min - b.min);
+      return nearestThree.map(x => x.item);
     }
 
     function renderFlights(items, mode) {
