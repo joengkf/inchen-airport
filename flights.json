@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-15 23:21:39 KST",
+  "updatedAt": "2026-12-15 23:31:49 KST",
   "date": "20261215",
   "arrivals": [
     {
@@ -660,18 +660,18 @@
       "remark": "도착"
     },
     {
-      "time": "2255",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G410",
-      "origin": "하노이",
+      "time": "0511",
+      "airline": "웨스트젯",
+      "flightId": "WS6036",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "time": "2258",
-      "airline": "에어서울",
-      "flightId": "RS268",
-      "origin": "도쿄/나리타",
+      "time": "0511",
+      "airline": "버진 애틀랜틱 항공",
+      "flightId": "VS5516",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": "도착"
     },
@@ -1406,6 +1406,14 @@
       "remark": "출발"
     },
     {
+      "time": "0739",
+      "airline": "아시아나항공",
+      "flightId": "OZ701",
+      "origin": "인천",
+      "dest": "마닐라",
+      "remark": "출발"
+    },
+    {
       "time": "0740",
       "airline": "에어부산",
       "flightId": "BX445",
@@ -1430,43 +1438,35 @@
       "remark": "출발"
     },
     {
-      "time": "2254",
-      "airline": "스쿠트 항공",
-      "flightId": "TR873",
+      "time": "0740",
+      "airline": "대한항공",
+      "flightId": "KE5739",
       "origin": "인천",
-      "dest": "싱가포르",
+      "dest": "도쿄/나리타",
       "remark": "출발"
     },
     {
-      "time": "2258",
-      "airline": "KLM네덜란드항공",
-      "flightId": "KL856",
+      "time": "0747",
+      "airline": "아시아나항공",
+      "flightId": "OZ743",
       "origin": "인천",
-      "dest": "암스테르담",
+      "dest": "방콕/수완나품",
       "remark": "출발"
     },
     {
-      "time": "2258",
-      "airline": "스칸디나비아항공",
-      "flightId": "SK6831",
+      "time": "0747",
+      "airline": "타이항공",
+      "flightId": "TG6756",
       "origin": "인천",
-      "dest": "암스테르담",
+      "dest": "방콕/수완나품",
       "remark": "출발"
     },
     {
-      "time": "2258",
-      "airline": "에어 프랑스",
-      "flightId": "AF3112",
+      "time": "0747",
+      "airline": "대한항공",
+      "flightId": "KE5651",
       "origin": "인천",
-      "dest": "암스테르담",
-      "remark": "출발"
-    },
-    {
-      "time": "2300",
-      "airline": "핀에어",
-      "flightId": "AY042",
-      "origin": "인천",
-      "dest": "헬싱키",
+      "dest": "방콕/수완나품",
       "remark": "출발"
     },
     {
