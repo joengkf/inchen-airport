@@ -39,13 +39,47 @@ jobs:
           now_kst = datetime.now(kst)
           date_str = now_kst.strftime("%Y%m%d")
 
-          # 현재 시각 기준 앞뒤 2시간 범위 조회 (HHMM)
-          start_dt = now_kst - timedelta(hours=2)
-          end_dt = now_kst + timedelta(hours=2)
+          # 현재 시각 기준 앞뒤 3시간 범위 조회 (HHMM)
+          start_dt = now_kst - timedelta(hours=3)
+          end_dt = now_kst + timedelta(hours=3)
           from_time = start_dt.strftime("%H%M")
           to_time = end_dt.strftime("%H%M")
 
           base_url = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp"
+
+          def extract_items(payload):
+              if isinstance(payload, list):
+                  return [x for x in payload if isinstance(x, dict)]
+              if not isinstance(payload, dict):
+                  return []
+
+              resp = payload.get("response")
+              if isinstance(resp, dict):
+                  header = resp.get("header")
+                  if isinstance(header, dict):
+                      code = str(header.get("resultCode") or header.get("returnAuthMsg") or "")
+                      msg = str(header.get("resultMsg") or "")
+                      if code and code not in ("00", "0", "OK", "NORMAL SERVICE"):
+                          print(f"API header notice: code={code}, msg={msg}")
+                  body = resp.get("body")
+              else:
+                  body = payload.get("body") or payload
+
+              if isinstance(body, list):
+                  return [x for x in body if isinstance(x, dict)]
+              if not isinstance(body, dict):
+                  return []
+
+              items = body.get("items")
+              if isinstance(items, list):
+                  return [x for x in items if isinstance(x, dict)]
+              if isinstance(items, dict):
+                  inner = items.get("item")
+                  if isinstance(inner, list):
+                      return [x for x in inner if isinstance(x, dict)]
+                  if isinstance(inner, dict):
+                      return [inner]
+              return []
 
           def fetch_endpoint(endpoint):
               params = {
@@ -63,11 +97,15 @@ jobs:
               req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
               with urllib.request.urlopen(req, timeout=20) as resp:
                   raw = resp.read().decode("utf-8", errors="replace")
-              data = json.loads(raw)
-              body = (data.get("response") or {}).get("body") or {}
-              items = (body.get("items") or {}).get("item") or []
-              if isinstance(items, dict):
-                  items = [items]
+              try:
+                  data = json.loads(raw)
+              except Exception:
+                  print(f"[{endpoint}] Non-JSON response preview: {raw[:300]}")
+                  return []
+              items = extract_items(data)
+              print(f"[{endpoint}] fetched {len(items)} items")
+              if items:
+                  print(f"[{endpoint}] sample keys: {list(items[0].keys())}")
               return items
 
           def pick_str(item, keys, default=""):
