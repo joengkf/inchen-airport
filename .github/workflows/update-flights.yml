@@ -39,11 +39,9 @@ jobs:
           now_kst = datetime.now(kst)
           date_str = now_kst.strftime("%Y%m%d")
 
-          # 현재 시각 기준 -30분 ~ +90분 범위로 좁혀 지금 시간대 편 누락 방지
           start_dt = now_kst - timedelta(minutes=30)
           end_dt = now_kst + timedelta(minutes=90)
 
-          # 같은 날짜(YYYYMMDD) 내에서 자정을 넘어가지 않도록 보정
           if start_dt.date() != now_kst.date():
               start_dt = now_kst.replace(hour=0, minute=0, second=0, microsecond=0)
           if end_dt.date() != now_kst.date():
@@ -139,6 +137,7 @@ jobs:
                       "time": normalize_time(t_raw),
                       "airline": pick_str(it, ["airline", "airlineKorean", "airlineName"]),
                       "flightId": pick_str(it, ["flightId", "flightNumber", "fltid"]),
+                      "aircraft": pick_str(it, ["aircraft", "aircraftType", "acType", "equipment", "model", "type"]),
                       "origin": pick_str(it, ["airport", "airportKorean", "origin"]),
                       "dest": "인천",
                       "remark": pick_str(it, ["remark", "status", "flightStatus"]),
@@ -154,6 +153,7 @@ jobs:
                       "time": normalize_time(t_raw),
                       "airline": pick_str(it, ["airline", "airlineKorean", "airlineName"]),
                       "flightId": pick_str(it, ["flightId", "flightNumber", "fltid"]),
+                      "aircraft": pick_str(it, ["aircraft", "aircraftType", "acType", "equipment", "model", "type"]),
                       "origin": "인천",
                       "dest": pick_str(it, ["airport", "airportKorean", "dest"]),
                       "remark": pick_str(it, ["remark", "status", "flightStatus"]),
