@@ -1,16 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-16T16:03:36+09:00",
+  "updatedAt": "2026-12-16T16:04:08+09:00",
   "arrivals": [
-    {
-      "dt": "202612161533",
-      "time": "1533",
-      "airline": "중국동방항공",
-      "flightId": "MU559",
-      "origin": "칭다오",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612161537",
       "time": "1537",
@@ -327,15 +318,6 @@
       "remark": ""
     },
     {
-      "dt": "202612161626",
-      "time": "1626",
-      "airline": "아시아나항공",
-      "flightId": "OZ364",
-      "origin": "상하이/푸동",
-      "dest": "인천",
-      "remark": "지연"
-    },
-    {
       "dt": "202612161627",
       "time": "1627",
       "airline": "대한항공",
@@ -343,6 +325,15 @@
       "origin": "난징",
       "dest": "인천",
       "remark": ""
+    },
+    {
+      "dt": "202612161629",
+      "time": "1629",
+      "airline": "아시아나항공",
+      "flightId": "OZ364",
+      "origin": "상하이/푸동",
+      "dest": "인천",
+      "remark": "지연"
     },
     {
       "dt": "202612161630",
@@ -363,15 +354,6 @@
       "remark": ""
     },
     {
-      "dt": "202612161634",
-      "time": "1634",
-      "airline": "대한항공",
-      "flightId": "KE092",
-      "origin": "보스턴",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
       "dt": "202612161635",
       "time": "1635",
       "airline": "에어프레미아",
@@ -386,6 +368,15 @@
       "airline": "대한항공",
       "flightId": "KE108",
       "origin": "항저우",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612161637",
+      "time": "1637",
+      "airline": "대한항공",
+      "flightId": "KE092",
+      "origin": "보스턴",
       "dest": "인천",
       "remark": ""
     },
@@ -593,6 +584,15 @@
       "airline": "대한항공",
       "flightId": "KE856",
       "origin": "베이징/서우두",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612161704",
+      "time": "1704",
+      "airline": "대한항공",
+      "flightId": "KE1410",
+      "origin": "김해",
       "dest": "인천",
       "remark": ""
     }
