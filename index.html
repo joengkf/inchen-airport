@@ -173,10 +173,10 @@
     const DISPLAY_BEFORE_MIN = 10;
     const DISPLAY_AFTER_MIN = 10;
 
-    // 특정 KST 시각을 고정해 테스트할 때만 "22:42" 형태로 입력 (평소엔 "" 유지)
+    // 특정 KST 시각을 고정해 테스트할 때만 "22:45" 형태로 입력 (평소엔 "" 유지)
     const FIXED_KST_TIME = "";
 
-    const DEP_HOLD_MS = 18000;     // DEPARTURE 정지 시간: 18초
+    const DEP_HOLD_MS = 8000;      // DEPARTURE 정지 시간: 8초
     const ARR_HOLD_MS = 8000;      // ARRIVAL 정지 시간: 8초
     const TRANSITION_MS = 1000;    // 위 -> 아래 전환 시간: 1초
 
@@ -445,14 +445,12 @@
       const viewport = document.getElementById("stage-viewport");
       const currentLine = document.getElementById("stage-line");
 
-      // 위에서 내려올 새 줄 생성
       const incomingLine = document.createElement("div");
       incomingLine.className = "stage-line no-anim from-top";
       incomingLine.innerHTML = renderGroupContent(nextMode, getFlightsForMode(nextMode));
       viewport.appendChild(incomingLine);
       void incomingLine.offsetWidth;
 
-      // 기존 줄은 아래로 내려가고, 새 줄은 위에서 내려옴 (약 1초)
       currentLine.classList.remove("no-anim");
       currentLine.classList.add("exit-bottom");
 
