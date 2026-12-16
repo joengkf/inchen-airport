@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICN 인천공항 하단 고정 HUD (KST 기준)</title>
+  <title>ICN 인천공항 하단 HUD (KST 기준)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -57,21 +57,42 @@
       white-space: nowrap;
     }
 
-    .fixed-board {
+    .roll-viewport {
       flex: 1;
       height: 100%;
       overflow: hidden;
+      position: relative;
+      padding: 0 16px;
+    }
+
+    .roll-track {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .roll-track.rolling-down {
+      animation: roll-top-to-bottom var(--roll-duration, 16s) linear infinite;
+    }
+
+    @keyframes roll-top-to-bottom {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0%); }
+    }
+
+    .roll-line {
+      height: 54px;
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 0 16px;
+      gap: 14px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .section-tag {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 4px;
       font-size: 12px;
       font-weight: 800;
@@ -94,7 +115,7 @@
     .flight-item {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-size: 15px;
       font-weight: 600;
       flex-shrink: 0;
@@ -133,8 +154,10 @@
       <span class="airport-title">ICN 인천공항</span>
     </div>
 
-    <div id="fixed-board" class="fixed-board">
-      <span class="flight-item">운항 스케줄 불러오는 중...</span>
+    <div class="roll-viewport">
+      <div id="roll-track" class="roll-track">
+        <div class="roll-line"><span class="flight-item">운항 스케줄 불러오는 중...</span></div>
+      </div>
     </div>
 
     <div id="hud-clock" class="hud-right">--:--:-- KST</div>
@@ -147,7 +170,7 @@
     const DISPLAY_BEFORE_MIN = 10;
     const DISPLAY_AFTER_MIN = 10;
 
-    // 특정 KST 시각을 고정해 테스트할 때만 "22:34" 형태로 입력 (평소엔 "" 유지)
+    // 특정 KST 시각을 고정해 테스트할 때만 "22:38" 형태로 입력 (평소엔 "" 유지)
     const FIXED_KST_TIME = "";
 
     const MAX_DEP_ITEMS = 4;
@@ -330,7 +353,7 @@
     let lastPayload = null;
     let lastRenderKey = "";
 
-    function buildGroupHtml(isDep, flights) {
+    function buildLineHtml(isDep, flights) {
       if (!flights || flights.length === 0) return "";
       const tagClass = isDep ? "dep" : "arr";
       const tagLabel = isDep ? "DEPARTURE" : "ARRIVAL";
@@ -350,19 +373,20 @@
         `;
       }).join(`<span class="divider">·</span>`);
 
-      return `<span class="section-tag ${tagClass}">${tagLabel}</span>` + itemsHtml;
+      return `<div class="roll-line"><span class="section-tag ${tagClass}">${tagLabel}</span>${itemsHtml}</div>`;
     }
 
-    function renderFixedHud() {
+    function renderRollHud() {
       if (!lastPayload) return;
 
-      const board = document.getElementById("fixed-board");
+      const track = document.getElementById("roll-track");
       const now = Date.now();
       const updatedMs = Date.parse(lastPayload.updatedAt || "");
       const hasValidUpdatedAt = !Number.isNaN(updatedMs);
 
       if (hasValidUpdatedAt && !(now - updatedMs < STALE_MS)) {
-        board.innerHTML = `<span class="flight-item">운항 정보를 갱신하는 중입니다.</span>`;
+        track.classList.remove("rolling-down");
+        track.innerHTML = `<div class="roll-line"><span class="flight-item">운항 정보를 갱신하는 중입니다.</span></div>`;
         lastRenderKey = "STALE";
         return;
       }
@@ -387,18 +411,31 @@
       if (renderKey === lastRenderKey) return;
       lastRenderKey = renderKey;
 
-      const parts = [];
-      const depHtml = buildGroupHtml(true, depSelected);
-      const arrHtml = buildGroupHtml(false, arrSelected);
-      if (depHtml) parts.push(depHtml);
-      if (arrHtml) parts.push(arrHtml);
+      const lines = [];
+      const depLine = buildLineHtml(true, depSelected);
+      const arrLine = buildLineHtml(false, arrSelected);
+      if (depLine) lines.push(depLine);
+      if (arrLine) lines.push(arrLine);
 
-      if (parts.length === 0) {
-        board.innerHTML = `<span class="flight-item">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 표시할 항공편이 없습니다.</span>`;
+      if (lines.length === 0) {
+        track.classList.remove("rolling-down");
+        track.innerHTML = `<div class="roll-line"><span class="flight-item">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 표시할 항공편이 없습니다.</span></div>`;
         return;
       }
 
-      board.innerHTML = parts.join(`<span class="divider">|</span>`);
+      if (lines.length === 1) {
+        track.classList.remove("rolling-down");
+        track.innerHTML = lines[0];
+        return;
+      }
+
+      // DEPARTURE 줄이 아래로 내려가면서 위에서 ARRIVAL 줄이 이어져 내려오도록 두 세트로 구성
+      const cycleHtml = lines.join("");
+      track.classList.remove("rolling-down");
+      track.innerHTML = cycleHtml + cycleHtml;
+      track.style.setProperty("--roll-duration", "16s");
+      void track.offsetWidth;
+      track.classList.add("rolling-down");
     }
 
     async function loadFlights() {
@@ -406,11 +443,12 @@
         const res = await fetch(`${FLIGHTS_URL}?_=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         lastPayload = await res.json();
-        renderFixedHud();
+        renderRollHud();
       } catch (err) {
         if (!lastPayload) {
-          document.getElementById("fixed-board").innerHTML =
-            `<span class="flight-item">운항 데이터 연결 확인 중 (${esc(err.message)})</span>`;
+          const track = document.getElementById("roll-track");
+          track.classList.remove("rolling-down");
+          track.innerHTML = `<div class="roll-line"><span class="flight-item">운항 데이터 연결 확인 중 (${esc(err.message)})</span></div>`;
         }
       }
     }
@@ -419,7 +457,7 @@
     setInterval(updateClock, 1000);
     loadFlights();
     setInterval(loadFlights, 10000);
-    setInterval(renderFixedHud, 10000);
+    setInterval(renderRollHud, 10000);
   </script>
 </body>
 </html>
