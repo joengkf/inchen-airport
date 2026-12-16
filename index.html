@@ -126,6 +126,129 @@
     const RANGE_MIN = 10; // 지금 시각 전후 몇 분까지 보여줄지
     const STALE_MS = 30 * 60 * 1000;
 
+    // 편명 표시 방식: "AS_IS" (원본 유지) | "IATA" (2자리: KE101, OZ502) | "ICAO" (3자리: KAL101, AAR502)
+    const FLIGHT_CODE_MODE = "ICAO";
+
+    // [IATA, ICAO, 한글 항공사명] 마스터 표 (한국 국적사 + 취항 외항사)
+    const AIRLINE_MASTER = [
+      // 한국 국적사
+      ["KE", "KAL", "대한항공"],
+      ["OZ", "AAR", "아시아나항공"],
+      ["7C", "JJA", "제주항공"],
+      ["LJ", "JIN", "진에어"],
+      ["TW", "TWB", "티웨이항공"],
+      ["BX", "ABL", "에어부산"],
+      ["RS", "ASV", "에어서울"],
+      ["ZE", "ESR", "이스타항공"],
+      ["YP", "APZ", "에어프레미아"],
+      ["4V", "KZR", "에어인천"],
+
+      // 일본
+      ["JL", "JAL", "일본항공"],
+      ["NH", "ANA", "전일본공수"],
+      ["MM", "APJ", "피치항공"],
+      ["NQ", "AJX", "에어재팬"],
+      ["GK", "JJP", "젯스타재팬"],
+      ["7G", "SFJ", "스타플라이어"],
+
+      // 중국 / 홍콩 / 마카오 / 대만
+      ["CA", "CCA", "중국국제항공"],
+      ["MU", "CES", "중국동방항공"],
+      ["CZ", "CSN", "중국남방항공"],
+      ["FM", "CSH", "상하이항공"],
+      ["MF", "CXA", "샤먼항공"],
+      ["9C", "CQH", "춘추항공"],
+      ["HU", "CHH", "하이난항공"],
+      ["CX", "CPA", "캐세이퍼시픽"],
+      ["UO", "HKE", "홍콩익스프레스"],
+      ["HX", "CRK", "홍콩항공"],
+      ["NX", "AMU", "에어마카오"],
+      ["CI", "CAL", "중화항공"],
+      ["BR", "EVA", "에바항공"],
+      ["IT", "TTW", "타이거에어대만"],
+
+      // 동남아 / 남아시아 / 중앙아시아
+      ["SQ", "SIA", "싱가포르항공"],
+      ["TR", "TGW", "스쿠트항공"],
+      ["TG", "THA", "타이항공"],
+      ["VJ", "VJC", "비엣젯항공"],
+      ["VN", "HVN", "베트남항공"],
+      ["PR", "PAL", "필리핀항공"],
+      ["5J", "CEB", "세부퍼시픽"],
+      ["Z2", "APG", "필리핀에어아시아"],
+      ["MH", "MAS", "말레이시아항공"],
+      ["AK", "AXM", "에어아시아"],
+      ["D7", "XAX", "에어아시아엑스"],
+      ["GA", "GIA", "가루다인도네시아"],
+      ["AI", "AIC", "에어인디아"],
+      ["HY", "UZB", "우즈베키스탄항공"],
+      ["KC", "KZR", "에어아스타나"],
+
+      // 미주 / 캐나다
+      ["DL", "DAL", "델타항공"],
+      ["UA", "UAL", "유나이티드항공"],
+      ["AA", "AAL", "아메리칸항공"],
+      ["HA", "HAL", "하와이안항공"],
+      ["AC", "ACA", "에어캐나다"],
+
+      // 유럽 / 중동 / 오세아니아
+      ["LH", "DLH", "루프트한자"],
+      ["AF", "AFR", "에어프랑스"],
+      ["KL", "KLM", "KLM네덜란드항공"],
+      ["BA", "BAW", "영국항공"],
+      ["AY", "FIN", "핀에어"],
+      ["LO", "LOT", "LOT폴란드항공"],
+      ["TK", "THY", "터키항공"],
+      ["EK", "UAE", "에미레이트항공"],
+      ["QR", "QTR", "카타르항공"],
+      ["EY", "ETD", "에티하드항공"],
+      ["QF", "QFA", "콴타스항공"]
+    ];
+
+    const ICAO_TO_IATA = {};
+    const IATA_TO_ICAO = {};
+    const CODE_TO_NAME = {};
+
+    for (const [iata, icao, korName] of AIRLINE_MASTER) {
+      const uIata = String(iata || "").trim().toUpperCase();
+      const uIcao = String(icao || "").trim().toUpperCase();
+      if (uIata) {
+        CODE_TO_NAME[uIata] = korName;
+        if (uIcao && !IATA_TO_ICAO[uIata]) IATA_TO_ICAO[uIata] = uIcao;
+      }
+      if (uIcao) {
+        CODE_TO_NAME[uIcao] = korName;
+        if (uIata && !ICAO_TO_IATA[uIcao]) ICAO_TO_IATA[uIcao] = uIata;
+      }
+    }
+
+    function formatFlightCode(flightId) {
+      const raw = String(flightId || "").trim().toUpperCase();
+      if (!raw || FLIGHT_CODE_MODE === "AS_IS") return raw;
+
+      if (FLIGHT_CODE_MODE === "IATA") {
+        const p3 = raw.slice(0, 3);
+        if (ICAO_TO_IATA[p3]) return ICAO_TO_IATA[p3] + raw.slice(3);
+        return raw;
+      }
+
+      if (FLIGHT_CODE_MODE === "ICAO") {
+        const p2 = raw.slice(0, 2);
+        if (IATA_TO_ICAO[p2]) return IATA_TO_ICAO[p2] + raw.slice(2);
+        return raw;
+      }
+
+      return raw;
+    }
+
+    function resolveAirlineName(flightId, fallbackAirline) {
+      if (fallbackAirline && String(fallbackAirline).trim()) {
+        return String(fallbackAirline).trim();
+      }
+      const raw = String(flightId || "").trim().toUpperCase();
+      return CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)] || raw.slice(0, 2);
+    }
+
     let lastPayload = null;
     let currentKind = "DEPARTURE";
 
@@ -205,8 +328,8 @@
       ticker.innerHTML = picked.map((item) => `
           <span class="flight-item">
             <span>${formatHhmm(item.time)}</span>
-            <span class="flight-no">${esc(item.flightId)}</span>
-            <span>${esc(item.airline)}</span>
+            <span class="flight-no">${esc(formatFlightCode(item.flightId))}</span>
+            <span>${esc(resolveAirlineName(item.flightId, item.airline))}</span>
             <span>${esc(isDep ? item.dest : item.origin)}${isDep ? "행" : "발"}</span>
             ${item.remark ? `<span class="remark">${esc(item.remark)}</span>` : ""}
           </span>
