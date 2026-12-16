@@ -155,7 +155,7 @@
     const DISPLAY_BEFORE_MIN = 10;
     const DISPLAY_AFTER_MIN = 10;
 
-    // 특정 KST 시각을 고정해 테스트할 때만 "18:57" 형태로 입력 (평소엔 "" 유지)
+    // 특정 KST 시각을 고정해 테스트할 때만 "22:00" 형태로 입력 (평소엔 "" 유지)
     const FIXED_KST_TIME = "";
 
     const MODE_SWITCH_MS = 20000;
@@ -285,6 +285,13 @@
       return diff;
     }
 
+    // 출발(DEPARTURE)일 때 remark가 "출발"인 편만 남기기
+    function filterByDirectionRemark(list, isDep) {
+      const arr = list || [];
+      if (!isDep) return arr;
+      return arr.filter((f) => String(f?.remark || "").replace(/\s+/g, "") === "출발");
+    }
+
     function updateClock() {
       const parts = new Intl.DateTimeFormat("ko-KR", {
         timeZone: "Asia/Seoul",
@@ -347,12 +354,18 @@
 
       const baseMin = getBaseKstMinutes();
       let isDep = currentMode === "DEPARTURE";
-      let rawList = (isDep ? lastPayload.departures : lastPayload.arrivals) || [];
+      let rawList = filterByDirectionRemark(
+        isDep ? lastPayload.departures : lastPayload.arrivals,
+        isDep
+      );
       let selected = selectKstWindowFlights(rawList, baseMin);
 
       if (selected.length === 0) {
         const altIsDep = !isDep;
-        const altList = (altIsDep ? lastPayload.departures : lastPayload.arrivals) || [];
+        const altList = filterByDirectionRemark(
+          altIsDep ? lastPayload.departures : lastPayload.arrivals,
+          altIsDep
+        );
         const altSelected = selectKstWindowFlights(altList, baseMin);
         if (altSelected.length > 0) {
           isDep = altIsDep;
@@ -378,7 +391,7 @@
 
       if (selected.length === 0) {
         ticker.classList.remove("scrolling");
-        ticker.innerHTML = `<span class="flight-item">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 운항 예정 편이 없습니다.</span>`;
+        ticker.innerHTML = `<span class="flight-item">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 표시할 항공편이 없습니다.</span>`;
         lastRenderKey = `EMPTY_${currentMode}`;
         return;
       }
