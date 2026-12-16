@@ -147,7 +147,7 @@
     const DISPLAY_BEFORE_MIN = 10;
     const DISPLAY_AFTER_MIN = 10;
 
-    // 특정 KST 시각을 고정해 테스트할 때만 "22:27" 형태로 입력 (평소엔 "" 유지)
+    // 특정 KST 시각을 고정해 테스트할 때만 "22:34" 형태로 입력 (평소엔 "" 유지)
     const FIXED_KST_TIME = "";
 
     const MAX_DEP_ITEMS = 4;
@@ -280,13 +280,16 @@
       return String(r || "").replace(/\s+/g, "");
     }
 
-    // 출발: "출발"만 / 도착: remark 빈칸("")만
+    // 출발: "출발"만 / 도착: remark 빈칸("") 또는 "착륙"
     function filterDeparturesStrict(list) {
       return (list || []).filter((f) => cleanRemark(f?.remark) === "출발");
     }
 
-    function filterArrivalsBlankRemark(list) {
-      return (list || []).filter((f) => cleanRemark(f?.remark) === "");
+    function filterArrivalsBlankOrLanding(list) {
+      return (list || []).filter((f) => {
+        const r = cleanRemark(f?.remark);
+        return r === "" || r === "착륙";
+      });
     }
 
     function selectKstWindowFlights(list, baseMin, maxCount) {
@@ -371,7 +374,7 @@
         MAX_DEP_ITEMS
       );
       const arrSelected = selectKstWindowFlights(
-        filterArrivalsBlankRemark(lastPayload.arrivals),
+        filterArrivalsBlankOrLanding(lastPayload.arrivals),
         baseMin,
         MAX_ARR_ITEMS
       );
