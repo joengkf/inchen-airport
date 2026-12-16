@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICN 착륙 포커스 HUD</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      overflow: hidden;
+    }
+
+    /* 좌측 상단 배치 (원하는 위치에 따라 top/bottom, left/right 수정 가능) */
+    #focus-card {
+      position: fixed;
+      top: 28px;
+      left: 28px;
+      width: 420px;
+      background: rgba(12, 16, 24, 0.94);
+      color: #ffffff;
+      border-left: 5px solid #38bdf8;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 9999;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-arr {
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .airport-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+    }
+
+    .mode-pill.manual {
+      background: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+    }
+
+    /* 메인 비행기 정보 영역 */
+    .main-flight {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flight-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flight-code {
+      font-size: 30px;
+      font-weight: 800;
+      color: #fde047;
+      letter-spacing: 0.5px;
+    }
+
+    .airline-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .origin-text {
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .eta-text {
+      font-variant-numeric: tabular-nums;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .remark-box {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    /* 하단 후보 선택 버튼 (OBS '상호 작용' 창에서 클릭해 전환 가능) */
+    .candidate-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cand-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cand-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #fff;
+    }
+
+    .cand-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="focus-card">
+    <div class="card-header">
+      <div class="badge-group">
+        <span class="tag-arr">ARRIVAL FOCUS</span>
+        <span class="airport-sub">ICN 인천공항</span>
+      </div>
+      <span id="select-state" class="mode-pill">AUTO</span>
+    </div>
+
+    <div id="main-content" class="main-flight">
+      <div class="airline-name">도착 스케줄 불러오는 중...</div>
+    </div>
+
+    <div id="candidate-bar" class="candidate-bar"></div>
+  </div>
+
+  <script>
+    const FLIGHTS_URL = "./flights.json";
+    const RANGE_MIN = 20;     // 현재 시각 전후 몇 분 이내 도착편을 후보로 잡을지
+    const MAX_CANDIDATES = 4; // 하단에 띄울 후보 버튼 개수
+    const STALE_MS = 30 * 60 * 1000;
+
+    // 편명 표시 방식: "AS_IS" (원본 유지) | "IATA" (2자리: KE101, OZ502) | "ICAO" (3자리: KAL101, AAR502)
+    const FLIGHT_CODE_MODE = "IATA";
+
+    const AIRLINE_MASTER = [
+      ["KE", "KAL", "대한항공"], ["OZ", "AAR", "아시아나항공"], ["7C", "JJA", "제주항공"],
+      ["LJ", "JIN", "진에어"], ["TW", "TWB", "티웨이항공"], ["BX", "ABL", "에어부산"],
+      ["RS", "ASV", "에어서울"], ["ZE", "ESR", "이스타항공"], ["YP", "APZ", "에어프레미아"],
+      ["4V", "KZR", "에어인천"], ["JL", "JAL", "일본항공"], ["NH", "ANA", "전일본공수"],
+      ["MM", "APJ", "피치항공"], ["NQ", "AJX", "에어재팬"], ["GK", "JJP", "젯스타재팬"],
+      ["7G", "SFJ", "스타플라이어"], ["CA", "CCA", "중국국제항공"], ["MU", "CES", "중국동방항공"],
+      ["CZ", "CSN", "중국남방항공"], ["FM", "CSH", "상하이항공"], ["MF", "CXA", "샤먼항공"],
+      ["9C", "CQH", "춘추항공"], ["HU", "CHH", "하이난항공"], ["CX", "CPA", "캐세이퍼시픽"],
+      ["UO", "HKE", "홍콩익스프레스"], ["HX", "CRK", "홍콩항공"], ["NX", "AMU", "에어마카오"],
+      ["CI", "CAL", "중화항공"], ["BR", "EVA", "에바항공"], ["IT", "TTW", "타이거에어대만"],
+      ["SQ", "SIA", "싱가포르항공"], ["TR", "TGW", "스쿠트항공"], ["TG", "THA", "타이항공"],
+      ["VJ", "VJC", "비엣젯항공"], ["VN", "HVN", "베트남항공"], ["PR", "PAL", "필리핀항공"],
+      ["5J", "CEB", "세부퍼시픽"], ["Z2", "APG", "필리핀에어아시아"], ["MH", "MAS", "말레이시아항공"],
+      ["AK", "AXM", "에어아시아"], ["D7", "XAX", "에어아시아엑스"], ["GA", "GIA", "가루다인도네시아"],
+      ["AI", "AIC", "에어인디아"], ["HY", "UZB", "우즈베키스탄항공"], ["KC", "KZR", "에어아스타나"],
+      ["DL", "DAL", "델타항공"], ["UA", "UAL", "유나이티드항공"], ["AA", "AAL", "아메리칸항공"],
+      ["HA", "HAL", "하와이안항공"], ["AC", "ACA", "에어캐나다"], ["LH", "DLH", "루프트한자"],
+      ["AF", "AFR", "에어프랑스"], ["KL", "KLM", "KLM네덜란드항공"], ["BA", "BAW", "영국항공"],
+      ["AY", "FIN", "핀에어"], ["LO", "LOT", "LOT폴란드항공"], ["TK", "THY", "터키항공"],
+      ["EK", "UAE", "에미레이트항공"], ["QR", "QTR", "카타르항공"], ["EY", "ETD", "에티하드항공"],
+      ["QF", "QFA", "콴타스항공"]
+    ];
+
+    const ICAO_TO_IATA = {};
+    const IATA_TO_ICAO = {};
+    const CODE_TO_NAME = {};
+
+    for (const [iata, icao, korName] of AIRLINE_MASTER) {
+      const uIata = String(iata || "").trim().toUpperCase();
+      const uIcao = String(icao || "").trim().toUpperCase();
+      if (uIata) {
+        CODE_TO_NAME[uIata] = korName;
+        if (uIcao && !IATA_TO_ICAO[uIata]) IATA_TO_ICAO[uIata] = uIcao;
+      }
+      if (uIcao) {
+        CODE_TO_NAME[uIcao] = korName;
+        if (uIata && !ICAO_TO_IATA[uIcao]) ICAO_TO_IATA[uIcao] = uIata;
+      }
+    }
+
+    function formatFlightCode(flightId) {
+      const raw = String(flightId || "").trim().toUpperCase();
+      if (!raw || FLIGHT_CODE_MODE === "AS_IS") return raw;
+      if (FLIGHT_CODE_MODE === "IATA") {
+        const p3 = raw.slice(0, 3);
+        return ICAO_TO_IATA[p3] ? ICAO_TO_IATA[p3] + raw.slice(3) : raw;
+      }
+      if (FLIGHT_CODE_MODE === "ICAO") {
+        const p2 = raw.slice(0, 2);
+        return IATA_TO_ICAO[p2] ? IATA_TO_ICAO[p2] + raw.slice(2) : raw;
+      }
+      return raw;
+    }
+
+    function resolveAirlineName(flightId, fallbackAirline) {
+      if (fallbackAirline && String(fallbackAirline).trim()) {
+        return String(fallbackAirline).trim();
+      }
+      const raw = String(flightId || "").trim().toUpperCase();
+      return CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)] || raw.slice(0, 2);
+    }
+
+    function formatHhmm(t) {
+      const s = String(t || "").padStart(4, "0");
+      return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
+    }
+
+    function toMs(dt) {
+      const s = String(dt || "");
+      return Date.parse(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}T${s.slice(8, 10)}:${s.slice(10, 12)}:00+09:00`);
+    }
+
+    function esc(v) {
+      return String(v || "").replace(/[&<>"]/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    let lastPayload = null;
+    let pinnedFlightKey = null; // 수동 선택한 편명+시간 키 (null이면 자동 선택)
+
+    function renderFocus() {
+      if (!lastPayload) return;
+
+      const mainEl = document.getElementById("main-content");
+      const candEl = document.getElementById("candidate-bar");
+      const stateEl = document.getElementById("select-state");
+      const now = Date.now();
+
+      if (!(now - Date.parse(lastPayload.updatedAt) < STALE_MS)) {
+        mainEl.innerHTML = `<div class="airline-name">운항 정보를 갱신하는 중입니다.</div>`;
+        candEl.innerHTML = "";
+        return;
+      }
+
+      const arrivals = lastPayload.arrivals || [];
+      const gap = (f) => Math.abs(toMs(f.dt) - now);
+
+      // 현재 시각에 가장 가까운 후보들 추출 후 시간순 정렬
+      const candidates = arrivals
+        .filter((f) => gap(f) <= RANGE_MIN * 60 * 1000 && !String(f.remark || "").includes("결항"))
+        .sort((a, b) => gap(a) - gap(b))
+        .slice(0, MAX_CANDIDATES)
+        .sort((a, b) => String(a.dt).localeCompare(String(b.dt)));
+
+      if (candidates.length === 0) {
+        mainEl.innerHTML = `<div class="airline-name">전후 ${RANGE_MIN}분 내 도착 예정 항공기가 없습니다.</div>`;
+        candEl.innerHTML = "";
+        return;
+      }
+
+      // 수동 고정된 편이 후보에 있으면 그것을, 없으면 지금 시각과 가장 가까운 1대를 자동 선택
+      let selected = candidates.find((f) => `${f.flightId}_${f.dt}` === pinnedFlightKey);
+      if (!selected) {
+        pinnedFlightKey = null;
+        selected = [...candidates].sort((a, b) => gap(a) - gap(b))[0];
+      }
+
+      stateEl.textContent = pinnedFlightKey ? "LOCKED" : "AUTO";
+      stateEl.classList.toggle("manual", Boolean(pinnedFlightKey));
+
+      const codeText = formatFlightCode(selected.flightId);
+      const airlineText = resolveAirlineName(selected.flightId, selected.airline);
+
+      mainEl.innerHTML = `
+        <div class="flight-title-row">
+          <span class="flight-code">${esc(codeText)}</span>
+          <span class="airline-name">${esc(airlineText)}</span>
+        </div>
+        <div class="route-row">
+          <span class="origin-text">${esc(selected.origin || "출발지 미상")} 발 → 인천(ICN)</span>
+          <span class="eta-text">예정 ${formatHhmm(selected.time)}</span>
+        </div>
+        ${selected.remark ? `<div class="remark-box">상태: ${esc(selected.remark)}</div>` : ""}
+      `;
+
+      // 하단 후보 전환 버튼 렌더링
+      const autoBtn = `<button class="cand-btn ${!pinnedFlightKey ? "active" : ""}" data-key="">AUTO</button>`;
+      const itemBtns = candidates.map((f) => {
+        const key = `${f.flightId}_${f.dt}`;
+        const isActive = `${selected.flightId}_${selected.dt}` === key;
+        return `<button class="cand-btn ${isActive ? "active" : ""}" data-key="${esc(key)}">${esc(formatFlightCode(f.flightId))} (${formatHhmm(f.time)})</button>`;
+      }).join("");
+
+      candEl.innerHTML = autoBtn + itemBtns;
+      candEl.querySelectorAll(".cand-btn").forEach((btn) => {
+        btn.onclick = () => {
+          pinnedFlightKey = btn.dataset.key || null;
+          renderFocus();
+        };
+      });
+    }
+
+    async function loadFlights() {
+      try {
+        const res = await fetch(`${FLIGHTS_URL}?_=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        lastPayload = await res.json();
+        renderFocus();
+      } catch (err) {
+        if (!lastPayload) {
+          document.getElementById("main-content").innerHTML =
+            `<div class="airline-name">flights.json 연결 확인 중 (${esc(err.message)})</div>`;
+        }
+      }
+    }
+
+    loadFlights();
+    setInterval(loadFlights, 10000);
+  </script>
+</body>
+</html>
