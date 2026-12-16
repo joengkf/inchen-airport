@@ -14,6 +14,7 @@
       overflow: hidden;
     }
     #incheon-hud-bar {
+      overflow: hidden;
       position: fixed;
       left: 0;
       right: 0;
@@ -91,8 +92,8 @@
       color: #fde047;
       font-weight: 700;
     }
-    .aircraft-type {
-      color: #cbd5e1;
+    .remark {
+      color: #fca5a5;
       font-weight: 600;
     }
     .hud-clock {
@@ -119,7 +120,11 @@
 
   <script>
     const FLIGHTS_URL = "./flights.json";
-    const MODE_SWITCH_MS = 6000;
+    const MODE_SWITCH_MS = 8000;
+    const SLIDE_MS = 500; // 슬라이드 속도 (클수록 천천히)
+    const MAX_ITEMS = 4;
+    const RANGE_MIN = 10; // 지금 시각 전후 몇 분까지 보여줄지
+    const STALE_MS = 30 * 60 * 1000;
 
     let lastPayload = null;
     let currentKind = "DEPARTURE";
@@ -156,37 +161,15 @@
       return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
-    function pickAircraftType(item) {
-      const candidates = [
-        item.aircraft,
-        item.aircraftType,
-        item.acType,
-        item.equipment,
-        item.model,
-        item.fleet
-      ];
-      for (const c of candidates) {
-        if (c !== undefined && c !== null && String(c).trim() !== "") {
-          return String(c).trim();
-        }
-      }
-      return "";
+    // "202612161305" (한국 시각) -> 밀리초
+    function toMs(dt) {
+      const s = String(dt || "");
+      return Date.parse(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}T${s.slice(8, 10)}:${s.slice(10, 12)}:00+09:00`);
     }
 
-    function pickThreeAroundNow(list, nowHhmm) {
-      if (!Array.isArray(list) || list.length === 0) return [];
-      const tagged = list.map((item) => ({
-        ...item,
-        _time: String(item.time || item.etd || item.std || "0000").padStart(4, "0")
-      }));
-
-      const upcoming = tagged.filter((x) => x._time >= nowHhmm).sort((a, b) => a._time.localeCompare(b._time));
-      const earlier = tagged.filter((x) => x._time < nowHhmm).sort((a, b) => b._time.localeCompare(a._time));
-
-      if (upcoming.length > 0) {
-        return [...earlier.slice(0, 1), ...upcoming].slice(0, 3);
-      }
-      return [...tagged].sort((a, b) => b._time.localeCompare(a._time)).slice(0, 3);
+    function esc(v) {
+      return String(v || "").replace(/[&<>"]/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     }
 
     function renderActiveMode() {
@@ -194,50 +177,40 @@
 
       const ticker = document.getElementById("flight-ticker");
       const modeBadge = document.getElementById("hud-mode");
-      const { hhmm } = getNowKstParts();
-
-      const depSource = Array.isArray(lastPayload.departures) ? lastPayload.departures : [];
-      const arrSource = Array.isArray(lastPayload.arrivals) ? lastPayload.arrivals : [];
-
-      let activeKind = currentKind;
-      let rawList = activeKind === "DEPARTURE" ? depSource : arrSource;
-
-      if (rawList.length === 0) {
-        if (activeKind === "DEPARTURE" && arrSource.length > 0) {
-          activeKind = "ARRIVAL";
-          rawList = arrSource;
-        } else if (activeKind === "ARRIVAL" && depSource.length > 0) {
-          activeKind = "DEPARTURE";
-          rawList = depSource;
-        }
-      }
-
-      const isDep = activeKind === "DEPARTURE";
-      modeBadge.textContent = isDep ? "DEPARTURE" : "ARRIVAL";
+      const isDep = currentKind === "DEPARTURE";
+      modeBadge.textContent = currentKind;
       modeBadge.classList.toggle("arr-mode", !isDep);
 
-      const picked = pickThreeAroundNow(rawList, hhmm);
-      if (picked.length === 0) {
-        ticker.innerHTML = `<span class="flight-item">표시할 ${isDep ? "출발" : "도착"} 스케줄이 없습니다.</span>`;
+      const now = Date.now();
+      // 30분 넘게 갱신이 안 되면 옛 정보를 내보내지 않는다
+      if (!(now - Date.parse(lastPayload.updatedAt) < STALE_MS)) {
+        ticker.innerHTML = `<span class="flight-item">운항 정보를 갱신하는 중입니다.</span>`;
         return;
       }
 
-      ticker.innerHTML = picked.map((item) => {
-        const acType = pickAircraftType(item);
-        const route = isDep
-          ? `${item.origin || "인천"}-${item.dest || ""}`
-          : `${item.origin || ""}-${item.dest || "인천"}`;
+      const list = (isDep ? lastPayload.departures : lastPayload.arrivals) || [];
+      const gap = (f) => Math.abs(toMs(f.dt) - now);
+      const picked = list
+        .filter((f) => gap(f) <= RANGE_MIN * 60 * 1000)
+        // 4편이 넘으면 지금 시각에 가까운 편부터 고른 뒤 시간순으로 표시
+        .sort((a, b) => gap(a) - gap(b))
+        .slice(0, MAX_ITEMS)
+        .sort((a, b) => a.dt.localeCompare(b.dt));
 
-        return `
+      if (picked.length === 0) {
+        ticker.innerHTML = `<span class="flight-item">전후 ${RANGE_MIN}분 안에 ${isDep ? "출발" : "도착"}편이 없습니다.</span>`;
+        return;
+      }
+
+      ticker.innerHTML = picked.map((item) => `
           <span class="flight-item">
-            <span class="flight-no">${item.flightId || ""}</span>
-            ${acType ? `<span class="aircraft-type">${acType}</span>` : ""}
-            <span>${item.airline || ""}</span>
-            <span>${route}</span>
-            <span>${formatHhmm(item._time)}</span>
+            <span>${formatHhmm(item.time)}</span>
+            <span class="flight-no">${esc(item.flightId)}</span>
+            <span>${esc(item.airline)}</span>
+            <span>${esc(isDep ? item.dest : item.origin)}${isDep ? "행" : "발"}</span>
+            ${item.remark ? `<span class="remark">${esc(item.remark)}</span>` : ""}
           </span>
-        `;
-      }).join("");
+        `).join("");
     }
 
     async function loadFlights() {
@@ -262,9 +235,20 @@
     loadFlights();
     setInterval(loadFlights, 10000);
 
-    setInterval(() => {
+    // 현재 화면은 아래로 내려가고, 다음 화면은 위에서 내려온다
+    function slide(from, to) {
+      const parts = [document.getElementById("hud-mode"), document.getElementById("flight-ticker")];
+      return Promise.all(parts.map((el) => el.animate(
+        [{ transform: `translateY(${from}px)` }, { transform: `translateY(${to}px)` }],
+        { duration: SLIDE_MS, easing: "ease-in-out", fill: "forwards" }
+      ).finished));
+    }
+
+    setInterval(async () => {
+      await slide(0, 58);
       currentKind = currentKind === "DEPARTURE" ? "ARRIVAL" : "DEPARTURE";
       renderActiveMode();
+      await slide(-58, 0);
     }, MODE_SWITCH_MS);
   </script>
 </body>
