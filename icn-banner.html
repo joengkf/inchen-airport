@@ -200,11 +200,10 @@
   <script>
     const FLIGHTS_URL = "./flights.json";
     const ITEM_ROTATE_MS = 6000;
-    const RANGE_MIN = 20;
-    const MAX_POOL = 6;
-    const STALE_MS = 30 * 60 * 1000;
+    const RANGE_MIN = 25;
+    const MAX_POOL = 8;
+    const STALE_MS = 180 * 60 * 1000; // 3시간까지 기존 데이터 유지
 
-    // 편명 표시 방식: "ICAO" (3자리: KAL 034, AAR 370) | "IATA" (2자리: KE 034, OZ 370)
     const FLIGHT_CODE_MODE = "ICAO";
 
     const AIRLINE_MASTER = [
@@ -276,7 +275,6 @@
       return CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)] || raw.slice(0, 2);
     }
 
-    // 실제 데이터(flights.json)에 정확한 기종 필드가 들어왔을 때만 반환
     function resolveAircraft(item) {
       const raw = item?.aircraft || item?.aircraftType || item?.subType || "";
       return String(raw).trim();
