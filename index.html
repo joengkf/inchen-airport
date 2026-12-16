@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICN 인천공항 스케줄 HUD</title>
+  <title>ICN 인천공항 스케줄 HUD (KST 기준)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -150,8 +150,15 @@
 
   <script>
     const FLIGHTS_URL = "./flights.json";
+
+    // KST 시계 기준 표시 범위 (기준 KST 시각으로부터 전 10분 ~ 후 10분)
+    const DISPLAY_BEFORE_MIN = 10;
+    const DISPLAY_AFTER_MIN = 10;
+
+    // 특정 KST 시각을 고정해 테스트할 때만 "18:57" 형태로 입력 (평소엔 "" 유지)
+    const FIXED_KST_TIME = "";
+
     const MODE_SWITCH_MS = 20000;
-    const RANGE_MIN = 45;
     const MAX_ITEMS = 12;
     const STALE_MS = 180 * 60 * 1000; // 3시간까지 기존 데이터 유지
 
@@ -205,15 +212,15 @@
     function formatFlightCode(flightId) {
       const raw = String(flightId || "").trim().toUpperCase();
       if (!raw || FLIGHT_CODE_MODE === "AS_IS") return raw;
+      let converted = raw;
       if (FLIGHT_CODE_MODE === "IATA") {
         const p3 = raw.slice(0, 3);
-        return ICAO_TO_IATA[p3] ? ICAO_TO_IATA[p3] + raw.slice(3) : raw;
-      }
-      if (FLIGHT_CODE_MODE === "ICAO") {
+        if (ICAO_TO_IATA[p3]) converted = ICAO_TO_IATA[p3] + raw.slice(3);
+      } else if (FLIGHT_CODE_MODE === "ICAO") {
         const p2 = raw.slice(0, 2);
-        return IATA_TO_ICAO[p2] ? IATA_TO_ICAO[p2] + raw.slice(2) : raw;
+        if (IATA_TO_ICAO[p2]) converted = IATA_TO_ICAO[p2] + raw.slice(2);
       }
-      return raw;
+      return converted.replace(/^([A-Z0-9]{2,3}?)(\d+[A-Z]?)$/, "$1 $2");
     }
 
     function resolveAirlineName(flightId, fallbackAirline) {
@@ -224,38 +231,21 @@
       return CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)] || raw.slice(0, 2);
     }
 
-    let currentMode = "ARRIVAL";
-    let lastPayload = null;
-    let lastRenderKey = "";
-
-    function getSeoulDateStr(nowMs = Date.now()) {
-      const parts = new Intl.DateTimeFormat("ko-KR", {
+    // 현재 KST 시·분(0 ~ 1439) 환산 함수
+    function getBaseKstMinutes() {
+      if (FIXED_KST_TIME && /^\d{1,2}:\d{2}$/.test(FIXED_KST_TIME.trim())) {
+        const [fh, fm] = FIXED_KST_TIME.trim().split(":").map(Number);
+        return (fh % 24) * 60 + (fm % 60);
+      }
+      const parts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Seoul",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).formatToParts(new Date(nowMs));
-      const map = {};
-      for (const p of parts) map[p.type] = p.value;
-      return `${map.year || "2026"}${String(map.month || "01").padStart(2, "0")}${String(map.day || "01").padStart(2, "0")}`;
-    }
-
-    function updateClock() {
-      const now = new Date();
-      const parts = new Intl.DateTimeFormat("ko-KR", {
-        timeZone: "Asia/Seoul",
-        hour12: false,
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit"
-      }).formatToParts(now);
-
-      const map = {};
-      for (const p of parts) map[p.type] = p.value;
-      const h = String(map.hour || "00").padStart(2, "0");
-      const m = String(map.minute || "00").padStart(2, "0");
-      const s = String(map.second || "00").padStart(2, "0");
-      document.getElementById("hud-clock").textContent = `${h}:${m}:${s} KST`;
+        hour12: false
+      }).formatToParts(new Date());
+      const h = Number(parts.find((p) => p.type === "hour")?.value || 0) % 24;
+      const m = Number(parts.find((p) => p.type === "minute")?.value || 0) % 60;
+      return h * 60 + m;
     }
 
     function normalizeHhmm(t) {
@@ -270,25 +260,46 @@
       return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
-    function toMs(flight) {
+    // 항공편 시각을 KST 분(0 ~ 1439)으로 환산
+    function flightToKstMinutes(flight) {
       const dtDigits = String(flight?.dt || "").replace(/\D/g, "");
       if (dtDigits.length >= 12) {
-        const ms = Date.parse(
-          `${dtDigits.slice(0, 4)}-${dtDigits.slice(4, 6)}-${dtDigits.slice(6, 8)}T${dtDigits.slice(8, 10)}:${dtDigits.slice(10, 12)}:00+09:00`
-        );
-        if (!Number.isNaN(ms)) return ms;
+        const hh = Number(dtDigits.slice(8, 10));
+        const mm = Number(dtDigits.slice(10, 12));
+        if (!Number.isNaN(hh) && !Number.isNaN(mm)) return (hh % 24) * 60 + (mm % 60);
       }
-
       const hhmm = normalizeHhmm(flight?.time);
       if (hhmm.length === 4) {
-        const ymd = (dtDigits.length >= 8 ? dtDigits.slice(0, 8) : getSeoulDateStr());
-        const ms = Date.parse(
-          `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}T${hhmm.slice(0, 2)}:${hhmm.slice(2, 4)}:00+09:00`
-        );
-        if (!Number.isNaN(ms)) return ms;
+        const hh = Number(hhmm.slice(0, 2));
+        const mm = Number(hhmm.slice(2, 4));
+        if (!Number.isNaN(hh) && !Number.isNaN(mm)) return (hh % 24) * 60 + (mm % 60);
       }
-
       return NaN;
+    }
+
+    // 자정 경계(23:55 <-> 00:05)를 감안한 KST 분 차이 (-720 ~ +720)
+    function diffKstMinutes(flightMin, baseMin) {
+      let diff = flightMin - baseMin;
+      if (diff > 720) diff -= 1440;
+      if (diff < -720) diff += 1440;
+      return diff;
+    }
+
+    function updateClock() {
+      const parts = new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).formatToParts(new Date());
+
+      const map = {};
+      for (const p of parts) map[p.type] = p.value;
+      const h = String(map.hour || "00").padStart(2, "0");
+      const m = String(map.minute || "00").padStart(2, "0");
+      const s = String(map.second || "00").padStart(2, "0");
+      document.getElementById("hud-clock").textContent = `${h}:${m}:${s} KST`;
     }
 
     function esc(v) {
@@ -296,62 +307,87 @@
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     }
 
+    let currentMode = "ARRIVAL";
+    let lastPayload = null;
+    let lastRenderKey = "";
+
+    function selectKstWindowFlights(list, baseMin) {
+      const valid = (list || [])
+        .map((f) => ({ flight: f, fMin: flightToKstMinutes(f) }))
+        .filter((x) => !Number.isNaN(x.fMin));
+
+      if (valid.length === 0) return [];
+
+      return valid
+        .filter((x) => {
+          const d = diffKstMinutes(x.fMin, baseMin);
+          return d >= -DISPLAY_BEFORE_MIN && d <= DISPLAY_AFTER_MIN;
+        })
+        .sort((a, b) => diffKstMinutes(a.fMin, baseMin) - diffKstMinutes(b.fMin, baseMin))
+        .slice(0, MAX_ITEMS)
+        .map((x) => x.flight);
+    }
+
     function renderTicker() {
       if (!lastPayload) return;
 
       const badge = document.getElementById("mode-badge");
       const ticker = document.getElementById("ticker-track");
-      const isDep = currentMode === "DEPARTURE";
-
-      badge.textContent = currentMode;
-      badge.classList.toggle("dep", isDep);
 
       const now = Date.now();
       const updatedMs = Date.parse(lastPayload.updatedAt || "");
       const hasValidUpdatedAt = !Number.isNaN(updatedMs);
-      const age = hasValidUpdatedAt ? (now - updatedMs) : 0;
 
-      if (hasValidUpdatedAt && !(age < STALE_MS)) {
+      if (hasValidUpdatedAt && !(now - updatedMs < STALE_MS)) {
         ticker.classList.remove("scrolling");
         ticker.innerHTML = `<span class="flight-item">운항 정보를 갱신하는 중입니다.</span>`;
         lastRenderKey = "STALE";
         return;
       }
 
-      const rawList = (isDep ? lastPayload.departures : lastPayload.arrivals) || [];
-      if (!Array.isArray(rawList) || rawList.length === 0) {
+      const baseMin = getBaseKstMinutes();
+      let isDep = currentMode === "DEPARTURE";
+      let rawList = (isDep ? lastPayload.departures : lastPayload.arrivals) || [];
+      let selected = selectKstWindowFlights(rawList, baseMin);
+
+      if (selected.length === 0) {
+        const altIsDep = !isDep;
+        const altList = (altIsDep ? lastPayload.departures : lastPayload.arrivals) || [];
+        const altSelected = selectKstWindowFlights(altList, baseMin);
+        if (altSelected.length > 0) {
+          isDep = altIsDep;
+          currentMode = isDep ? "DEPARTURE" : "ARRIVAL";
+          rawList = altList;
+          selected = altSelected;
+        }
+      }
+
+      if (selected.length === 0 && rawList.length > 0) {
+        selected = [...rawList]
+          .filter((f) => !Number.isNaN(flightToKstMinutes(f)))
+          .sort((a, b) =>
+            Math.abs(diffKstMinutes(flightToKstMinutes(a), baseMin)) -
+            Math.abs(diffKstMinutes(flightToKstMinutes(b), baseMin))
+          )
+          .slice(0, 3)
+          .sort((a, b) => diffKstMinutes(flightToKstMinutes(a), baseMin) - diffKstMinutes(flightToKstMinutes(b), baseMin));
+      }
+
+      badge.textContent = isDep ? "DEPARTURE" : "ARRIVAL";
+      badge.classList.toggle("dep", isDep);
+
+      if (selected.length === 0) {
         ticker.classList.remove("scrolling");
-        ticker.innerHTML = `<span class="flight-item">표시할 ${isDep ? "출발" : "도착"} 데이터가 없습니다.</span>`;
-        lastRenderKey = `NO_DATA_${currentMode}`;
+        ticker.innerHTML = `<span class="flight-item">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 운항 예정 편이 없습니다.</span>`;
+        lastRenderKey = `EMPTY_${currentMode}`;
         return;
       }
 
-      const validList = rawList.filter((f) => !Number.isNaN(toMs(f)));
-      const sourceList = validList.length > 0 ? validList : rawList;
-
-      const gap = (f) => {
-        const ms = toMs(f);
-        return Number.isNaN(ms) ? Number.MAX_SAFE_INTEGER : Math.abs(ms - now);
-      };
-
-      let nearest = sourceList
-        .filter((f) => gap(f) <= RANGE_MIN * 60 * 1000)
-        .sort((a, b) => gap(a) - gap(b))
-        .slice(0, MAX_ITEMS);
-
-      if (nearest.length === 0) {
-        nearest = [...sourceList]
-          .sort((a, b) => gap(a) - gap(b))
-          .slice(0, MAX_ITEMS);
-      }
-
-      nearest.sort((a, b) => normalizeHhmm(a.time).localeCompare(normalizeHhmm(b.time)));
-
-      const renderKey = `${currentMode}_${nearest.map((f) => `${f.time}_${f.flightId}_${f.remark}`).join("|")}`;
+      const renderKey = `ICN_${currentMode}_${selected.map((f) => `${f.time}_${f.flightId}_${f.remark}`).join("|")}`;
       if (renderKey === lastRenderKey) return;
       lastRenderKey = renderKey;
 
-      const itemsHtml = nearest.map((f) => {
+      const itemsHtml = selected.map((f) => {
         const originText = f.origin || "출발지";
         const destText = f.dest || "목적지";
         const route = isDep ? `인천 → ${esc(destText)}` : `${esc(originText)} → 인천`;
@@ -371,7 +407,7 @@
 
       ticker.classList.remove("scrolling");
       ticker.innerHTML = itemsHtml + itemsHtml;
-      const durationSec = Math.max(24, nearest.length * 6);
+      const durationSec = Math.max(24, selected.length * 6);
       ticker.style.setProperty("--duration", `${durationSec}s`);
       void ticker.offsetWidth;
       ticker.classList.add("scrolling");
