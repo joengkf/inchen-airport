@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICN 인천공항 스케줄 HUD (KST 기준)</title>
+  <title>ICN 인천공항 출발·착륙 HUD (KST 기준)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -14,138 +14,198 @@
       overflow: hidden;
     }
 
-    #hud-bar {
+    #hud-panel {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 54px;
+      right: 18px;
+      bottom: 18px;
+      width: 620px;
+      max-width: calc(100vw - 36px);
+      max-height: calc(100vh - 36px);
       background: rgba(10, 14, 22, 0.94);
       color: #ffffff;
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       display: flex;
-      align-items: center;
-      border-top: 2px solid #38bdf8;
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
+      flex-direction: column;
+      overflow: hidden;
       z-index: 9999;
     }
 
-    .hud-left {
+    .hud-header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 0 16px;
-      height: 100%;
+      justify-content: space-between;
+      padding: 10px 14px;
       background: #111827;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
+    }
+
+    .hud-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .live-badge {
       background: #dc2626;
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
       letter-spacing: 0.5px;
     }
 
     .airport-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: #7dd3fc;
-      white-space: nowrap;
     }
 
-    .mode-badge {
-      font-size: 13px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: #1d4ed8;
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    .mode-badge.dep {
-      background: #047857;
-    }
-
-    .ticker-wrap {
-      flex: 1;
-      overflow: hidden;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding: 0 18px;
-    }
-
-    .ticker-track {
-      display: inline-flex;
-      align-items: center;
-      gap: 36px;
-      white-space: nowrap;
-      will-change: transform;
-    }
-
-    .ticker-track.scrolling {
-      animation: ticker-scroll var(--duration, 35s) linear infinite;
-    }
-
-    .flight-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .f-time { color: #93c5fd; font-weight: 800; }
-    .f-code { color: #fde047; font-weight: 800; }
-    .f-airline { color: #e2e8f0; }
-    .f-route { color: #ffffff; font-weight: 700; }
-    .f-remark {
-      font-size: 13px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(239, 68, 68, 0.25);
-      color: #fca5a5;
-      font-weight: 700;
-    }
-
-    .hud-right {
-      padding: 0 18px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      background: #111827;
-      border-left: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 16px;
+    .hud-clock {
+      font-size: 14px;
       font-weight: 700;
       color: #f8fafc;
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
     }
 
-    @keyframes ticker-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .hud-viewport {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      padding: 10px 14px;
+    }
+
+    .hud-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      will-change: transform;
+    }
+
+    .hud-stream.scrolling-y {
+      animation: vertical-flow var(--v-duration, 28s) linear infinite;
+    }
+
+    @keyframes vertical-flow {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .section-bar.dep {
+      background: rgba(4, 120, 87, 0.35);
+      border-left: 4px solid #10b981;
+      color: #6ee7b7;
+    }
+
+    .section-bar.arr {
+      background: rgba(29, 78, 216, 0.35);
+      border-left: 4px solid #38bdf8;
+      color: #7dd3fc;
+    }
+
+    .flight-row {
+      display: grid;
+      grid-template-columns: 56px 96px 126px 1fr 68px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .f-time {
+      color: #93c5fd;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .f-code {
+      color: #fde047;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .f-airline {
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .f-route {
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .f-remark {
+      text-align: center;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 800;
+      white-space: nowrap;
+      min-height: 22px;
+    }
+
+    .f-remark.dep {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    .f-remark.arr {
+      background: transparent;
+      color: transparent;
+    }
+
+    .empty-row {
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 6px;
     }
   </style>
 </head>
 <body>
-  <div id="hud-bar">
-    <div class="hud-left">
-      <span class="live-badge">LIVE</span>
-      <span class="airport-title">ICN 인천공항</span>
-      <span id="mode-badge" class="mode-badge">ARRIVAL</span>
+  <div id="hud-panel">
+    <div class="hud-header">
+      <div class="hud-header-left">
+        <span class="live-badge">LIVE</span>
+        <span class="airport-title">ICN 인천공항 · 출발 / 착륙</span>
+      </div>
+      <div id="hud-clock" class="hud-clock">--:--:-- KST</div>
     </div>
-    <div class="ticker-wrap">
-      <div id="ticker-track" class="ticker-track">
-        <span class="flight-item">운항 스케줄 불러오는 중...</span>
+
+    <div class="hud-viewport">
+      <div id="hud-stream" class="hud-stream">
+        <div class="empty-row">운항 스케줄 불러오는 중...</div>
       </div>
     </div>
-    <div id="hud-clock" class="hud-right">--:--:-- KST</div>
   </div>
 
   <script>
@@ -155,19 +215,18 @@
     const DISPLAY_BEFORE_MIN = 10;
     const DISPLAY_AFTER_MIN = 10;
 
-    // 특정 KST 시각을 고정해 테스트할 때만 "22:00" 형태로 입력 (평소엔 "" 유지)
+    // 특정 KST 시각을 고정해 테스트할 때만 "22:18" 형태로 입력 (평소엔 "" 유지)
     const FIXED_KST_TIME = "";
 
-    const MODE_SWITCH_MS = 20000;
-    const MAX_ITEMS = 12;
+    const MAX_ITEMS_PER_SECTION = 8;
     const STALE_MS = 180 * 60 * 1000; // 3시간까지 기존 데이터 유지
 
-    // "ICAO" (3자리: KAL 034) | "IATA" (2자리: KE 034) | "AS_IS"
+    // "ICAO" (3자리: JNA 901) | "IATA" (2자리: LJ 901) | "AS_IS"
     const FLIGHT_CODE_MODE = "ICAO";
 
     const AIRLINE_MASTER = [
       ["KE", "KAL", "대한항공"], ["OZ", "AAR", "아시아나항공"], ["7C", "JJA", "제주항공"],
-      ["LJ", "JIN", "진에어"], ["TW", "TWB", "티웨이항공"], ["BX", "ABL", "에어부산"],
+      ["LJ", "JNA", "진에어"], ["TW", "TWB", "티웨이항공"], ["BX", "ABL", "에어부산"],
       ["RS", "ASV", "에어서울"], ["ZE", "ESR", "이스타항공"], ["YP", "APZ", "에어프레미아"],
       ["4V", "KZR", "에어인천"], ["WE", "PTA", "파라타항공"],
       ["JL", "JAL", "일본항공"], ["NH", "ANA", "전일본공수"], ["MM", "APJ", "피치항공"],
@@ -224,14 +283,15 @@
     }
 
     function resolveAirlineName(flightId, fallbackAirline) {
+      const raw = String(flightId || "").trim().toUpperCase();
+      const mapped = CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)];
+      if (mapped) return mapped;
       if (fallbackAirline && String(fallbackAirline).trim()) {
         return String(fallbackAirline).trim();
       }
-      const raw = String(flightId || "").trim().toUpperCase();
-      return CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)] || raw.slice(0, 2);
+      return raw.slice(0, 3);
     }
 
-    // 현재 KST 시·분(0 ~ 1439) 환산 함수
     function getBaseKstMinutes() {
       if (FIXED_KST_TIME && /^\d{1,2}:\d{2}$/.test(FIXED_KST_TIME.trim())) {
         const [fh, fm] = FIXED_KST_TIME.trim().split(":").map(Number);
@@ -260,7 +320,6 @@
       return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
-    // 항공편 시각을 KST 분(0 ~ 1439)으로 환산
     function flightToKstMinutes(flight) {
       const dtDigits = String(flight?.dt || "").replace(/\D/g, "");
       if (dtDigits.length >= 12) {
@@ -277,7 +336,6 @@
       return NaN;
     }
 
-    // 자정 경계(23:55 <-> 00:05)를 감안한 KST 분 차이 (-720 ~ +720)
     function diffKstMinutes(flightMin, baseMin) {
       let diff = flightMin - baseMin;
       if (diff > 720) diff -= 1440;
@@ -285,11 +343,30 @@
       return diff;
     }
 
-    // 출발(DEPARTURE)일 때 remark가 "출발"인 편만 남기기
-    function filterByDirectionRemark(list, isDep) {
-      const arr = list || [];
-      if (!isDep) return arr;
-      return arr.filter((f) => String(f?.remark || "").replace(/\s+/g, "") === "출발");
+    function cleanRemark(r) {
+      return String(r || "").replace(/\s+/g, "");
+    }
+
+    // 출발: "출발"만 / 도착: remark 빈칸("")만
+    function filterDeparturesStrict(list) {
+      return (list || []).filter((f) => cleanRemark(f?.remark) === "출발");
+    }
+
+    function filterArrivalsBlankRemark(list) {
+      return (list || []).filter((f) => cleanRemark(f?.remark) === "");
+    }
+
+    function selectKstWindowFlights(list, baseMin) {
+      return (list || [])
+        .map((f) => ({ flight: f, fMin: flightToKstMinutes(f) }))
+        .filter((x) => !Number.isNaN(x.fMin))
+        .filter((x) => {
+          const d = diffKstMinutes(x.fMin, baseMin);
+          return d >= -DISPLAY_BEFORE_MIN && d <= DISPLAY_AFTER_MIN;
+        })
+        .sort((a, b) => diffKstMinutes(a.fMin, baseMin) - diffKstMinutes(b.fMin, baseMin))
+        .slice(0, MAX_ITEMS_PER_SECTION)
+        .map((x) => x.flight);
     }
 
     function updateClock() {
@@ -314,116 +391,91 @@
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     }
 
-    let currentMode = "ARRIVAL";
     let lastPayload = null;
     let lastRenderKey = "";
 
-    function selectKstWindowFlights(list, baseMin) {
-      const valid = (list || [])
-        .map((f) => ({ flight: f, fMin: flightToKstMinutes(f) }))
-        .filter((x) => !Number.isNaN(x.fMin));
+    function buildSectionHtml(isDep, flights) {
+      const barClass = isDep ? "dep" : "arr";
+      const label = isDep
+        ? "DEPARTURE · 출발 (출발 상태만)"
+        : "ARRIVAL · 착륙 (비고 빈칸만)";
 
-      if (valid.length === 0) return [];
+      const rowsHtml = flights.length > 0
+        ? flights.map((f) => {
+            const city = isDep ? (f.dest || "목적지") : (f.origin || "출발지");
+            const route = isDep ? `인천 → ${esc(city)}` : `${esc(city)} → 인천`;
+            const code = formatFlightCode(f.flightId);
+            const airline = resolveAirlineName(f.flightId, f.airline);
+            const remarkHtml = isDep
+              ? `<span class="f-remark dep">출발</span>`
+              : `<span class="f-remark arr"></span>`;
+            return `
+              <div class="flight-row">
+                <span class="f-time">${formatHhmm(f.time)}</span>
+                <span class="f-code">${esc(code)}</span>
+                <span class="f-airline">${esc(airline)}</span>
+                <span class="f-route">${route}</span>
+                ${remarkHtml}
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty-row">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 해당(${isDep ? "출발" : "비고 빈칸"}) 편이 없습니다.</div>`;
 
-      return valid
-        .filter((x) => {
-          const d = diffKstMinutes(x.fMin, baseMin);
-          return d >= -DISPLAY_BEFORE_MIN && d <= DISPLAY_AFTER_MIN;
-        })
-        .sort((a, b) => diffKstMinutes(a.fMin, baseMin) - diffKstMinutes(b.fMin, baseMin))
-        .slice(0, MAX_ITEMS)
-        .map((x) => x.flight);
+      return `
+        <div class="section-block">
+          <div class="section-bar ${barClass}">${label} (${flights.length})</div>
+          ${rowsHtml}
+        </div>
+      `;
     }
 
-    function renderTicker() {
+    function renderHud() {
       if (!lastPayload) return;
 
-      const badge = document.getElementById("mode-badge");
-      const ticker = document.getElementById("ticker-track");
+      const stream = document.getElementById("hud-stream");
+      const viewport = document.querySelector(".hud-viewport");
 
       const now = Date.now();
       const updatedMs = Date.parse(lastPayload.updatedAt || "");
       const hasValidUpdatedAt = !Number.isNaN(updatedMs);
 
       if (hasValidUpdatedAt && !(now - updatedMs < STALE_MS)) {
-        ticker.classList.remove("scrolling");
-        ticker.innerHTML = `<span class="flight-item">운항 정보를 갱신하는 중입니다.</span>`;
+        stream.classList.remove("scrolling-y");
+        stream.innerHTML = `<div class="empty-row">운항 정보를 갱신하는 중입니다.</div>`;
         lastRenderKey = "STALE";
         return;
       }
 
       const baseMin = getBaseKstMinutes();
-      let isDep = currentMode === "DEPARTURE";
-      let rawList = filterByDirectionRemark(
-        isDep ? lastPayload.departures : lastPayload.arrivals,
-        isDep
-      );
-      let selected = selectKstWindowFlights(rawList, baseMin);
+      const depStrict = filterDeparturesStrict(lastPayload.departures);
+      const arrBlank = filterArrivalsBlankRemark(lastPayload.arrivals);
 
-      if (selected.length === 0) {
-        const altIsDep = !isDep;
-        const altList = filterByDirectionRemark(
-          altIsDep ? lastPayload.departures : lastPayload.arrivals,
-          altIsDep
-        );
-        const altSelected = selectKstWindowFlights(altList, baseMin);
-        if (altSelected.length > 0) {
-          isDep = altIsDep;
-          currentMode = isDep ? "DEPARTURE" : "ARRIVAL";
-          rawList = altList;
-          selected = altSelected;
-        }
-      }
+      const depSelected = selectKstWindowFlights(depStrict, baseMin);
+      const arrSelected = selectKstWindowFlights(arrBlank, baseMin);
 
-      if (selected.length === 0 && rawList.length > 0) {
-        selected = [...rawList]
-          .filter((f) => !Number.isNaN(flightToKstMinutes(f)))
-          .sort((a, b) =>
-            Math.abs(diffKstMinutes(flightToKstMinutes(a), baseMin)) -
-            Math.abs(diffKstMinutes(flightToKstMinutes(b), baseMin))
-          )
-          .slice(0, 3)
-          .sort((a, b) => diffKstMinutes(flightToKstMinutes(a), baseMin) - diffKstMinutes(flightToKstMinutes(b), baseMin));
-      }
+      const renderKey = [
+        depSelected.map((f) => `${f.time}_${f.flightId}`).join(","),
+        arrSelected.map((f) => `${f.time}_${f.flightId}`).join(",")
+      ].join("|");
 
-      badge.textContent = isDep ? "DEPARTURE" : "ARRIVAL";
-      badge.classList.toggle("dep", isDep);
-
-      if (selected.length === 0) {
-        ticker.classList.remove("scrolling");
-        ticker.innerHTML = `<span class="flight-item">KST 기준 전후 ${DISPLAY_BEFORE_MIN}분 내 표시할 항공편이 없습니다.</span>`;
-        lastRenderKey = `EMPTY_${currentMode}`;
-        return;
-      }
-
-      const renderKey = `ICN_${currentMode}_${selected.map((f) => `${f.time}_${f.flightId}_${f.remark}`).join("|")}`;
       if (renderKey === lastRenderKey) return;
       lastRenderKey = renderKey;
 
-      const itemsHtml = selected.map((f) => {
-        const originText = f.origin || "출발지";
-        const destText = f.dest || "목적지";
-        const route = isDep ? `인천 → ${esc(destText)}` : `${esc(originText)} → 인천`;
-        const remarkHtml = f.remark ? `<span class="f-remark">${esc(f.remark)}</span>` : "";
-        const displayCode = formatFlightCode(f.flightId);
-        const displayAirline = resolveAirlineName(f.flightId, f.airline);
-        return `
-          <span class="flight-item">
-            <span class="f-time">${formatHhmm(f.time)}</span>
-            <span class="f-code">${esc(displayCode)}</span>
-            <span class="f-airline">${esc(displayAirline)}</span>
-            <span class="f-route">${route}</span>
-            ${remarkHtml}
-          </span>
-        `;
-      }).join("");
+      const combinedBlock = buildSectionHtml(true, depSelected) + buildSectionHtml(false, arrSelected);
 
-      ticker.classList.remove("scrolling");
-      ticker.innerHTML = itemsHtml + itemsHtml;
-      const durationSec = Math.max(24, selected.length * 6);
-      ticker.style.setProperty("--duration", `${durationSec}s`);
-      void ticker.offsetWidth;
-      ticker.classList.add("scrolling");
+      stream.classList.remove("scrolling-y");
+      stream.innerHTML = combinedBlock;
+
+      const singleHeight = stream.scrollHeight;
+      const viewHeight = viewport.clientHeight;
+      if (singleHeight > viewHeight + 12) {
+        stream.innerHTML = combinedBlock + combinedBlock;
+        const totalRows = depSelected.length + arrSelected.length;
+        const durationSec = Math.max(22, totalRows * 4);
+        stream.style.setProperty("--v-duration", `${durationSec}s`);
+        void stream.offsetWidth;
+        stream.classList.add("scrolling-y");
+      }
     }
 
     async function loadFlights() {
@@ -431,12 +483,12 @@
         const res = await fetch(`${FLIGHTS_URL}?_=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         lastPayload = await res.json();
-        renderTicker();
+        renderHud();
       } catch (err) {
         if (!lastPayload) {
-          const ticker = document.getElementById("ticker-track");
-          ticker.classList.remove("scrolling");
-          ticker.innerHTML = `<span class="flight-item">운항 데이터 연결 확인 중 (${esc(err.message)})</span>`;
+          const stream = document.getElementById("hud-stream");
+          stream.classList.remove("scrolling-y");
+          stream.innerHTML = `<div class="empty-row">운항 데이터 연결 확인 중 (${esc(err.message)})</div>`;
         }
       }
     }
@@ -445,10 +497,7 @@
     setInterval(updateClock, 1000);
     loadFlights();
     setInterval(loadFlights, 10000);
-    setInterval(() => {
-      currentMode = currentMode === "ARRIVAL" ? "DEPARTURE" : "ARRIVAL";
-      renderTicker();
-    }, MODE_SWITCH_MS);
+    setInterval(renderHud, 10000);
   </script>
 </body>
 </html>
