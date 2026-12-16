@@ -13,196 +13,176 @@
       font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       overflow: hidden;
     }
-    #incheon-hud-bar {
-      overflow: hidden;
+
+    #hud-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 58px;
-      background: rgba(12, 16, 24, 0.95);
+      height: 54px;
+      background: rgba(10, 14, 22, 0.94);
       color: #ffffff;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      gap: 14px;
-      border-top: 3px solid #00b8ff;
-      font-size: 16px;
+      border-top: 2px solid #38bdf8;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
       z-index: 9999;
     }
+
     .hud-left {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-right: 14px;
+      gap: 10px;
+      padding: 0 16px;
+      height: 100%;
+      background: #111827;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
     }
+
     .live-badge {
-      background: #e11d48;
+      background: #dc2626;
       color: #fff;
-      font-weight: 700;
-      font-size: 14px;
+      font-size: 12px;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 4px;
       letter-spacing: 0.5px;
     }
+
     .airport-title {
-      font-weight: 700;
-      font-size: 17px;
+      font-size: 16px;
+      font-weight: 800;
       color: #7dd3fc;
-      margin-right: 10px;
-    }
-    .mode-badge {
-      background: #0284c7;
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 3px 10px;
-      border-radius: 4px;
-      min-width: 108px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .mode-badge.arr-mode {
-      background: #1d4ed8;
-    }
-    .flight-ticker {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      overflow: hidden;
       white-space: nowrap;
     }
+
+    .mode-badge {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #1d4ed8;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .mode-badge.dep {
+      background: #047857;
+    }
+
+    .ticker-wrap {
+      flex: 1;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .ticker-track.scrolling {
+      animation: ticker-scroll var(--duration, 35s) linear infinite;
+    }
+
     .flight-item {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding-right: 16px;
-      border-right: 1px solid rgba(255,255,255,0.25);
-      font-size: 15px;
-    }
-    .flight-item:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-    .flight-no {
-      color: #fde047;
-      font-weight: 700;
-    }
-    .remark {
-      color: #fca5a5;
+      gap: 8px;
+      font-size: 17px;
       font-weight: 600;
     }
-    .hud-clock {
+
+    .f-time { color: #93c5fd; font-weight: 800; }
+    .f-code { color: #fde047; font-weight: 800; }
+    .f-airline { color: #e2e8f0; }
+    .f-route { color: #ffffff; font-weight: 700; }
+    .f-remark {
+      font-size: 13px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
       font-weight: 700;
+    }
+
+    .hud-right {
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      background: #111827;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 16px;
+      font-weight: 700;
       color: #f8fafc;
-      flex-shrink: 0;
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
   </style>
 </head>
 <body>
-  <div id="incheon-hud-bar">
+  <div id="hud-bar">
     <div class="hud-left">
       <span class="live-badge">LIVE</span>
       <span class="airport-title">ICN 인천공항</span>
-      <span id="hud-mode" class="mode-badge">DEPARTURE</span>
+      <span id="mode-badge" class="mode-badge">ARRIVAL</span>
     </div>
-    <div id="flight-ticker" class="flight-ticker">
-      <span class="flight-item">인천공항 스케줄(flights.json) 불러오는 중...</span>
+    <div class="ticker-wrap">
+      <div id="ticker-track" class="ticker-track">
+        <span class="flight-item">운항 스케줄 불러오는 중...</span>
+      </div>
     </div>
-    <div id="hud-clock" class="hud-clock">--:--:-- KST</div>
+    <div id="hud-clock" class="hud-right">--:--:-- KST</div>
   </div>
 
   <script>
     const FLIGHTS_URL = "./flights.json";
-    const MODE_SWITCH_MS = 8000;
-    const SLIDE_MS = 700; // 슬라이드 속도 (클수록 천천히)
-    const MAX_ITEMS = 4;
-    const RANGE_MIN = 10; // 지금 시각 전후 몇 분까지 보여줄지
-    const STALE_MS = 30 * 60 * 1000;
+    const MODE_SWITCH_MS = 20000;
+    const RANGE_MIN = 45;
+    const MAX_ITEMS = 12;
+    const STALE_MS = 180 * 60 * 1000; // 3시간까지 기존 데이터 유지
 
-    // 편명 표시 방식: "AS_IS" (원본 유지) | "IATA" (2자리: KE101, OZ502) | "ICAO" (3자리: KAL101, AAR502)
+    // "ICAO" (3자리: KAL 034) | "IATA" (2자리: KE 034) | "AS_IS"
     const FLIGHT_CODE_MODE = "ICAO";
 
-    // [IATA, ICAO, 한글 항공사명] 마스터 표 (한국 국적사 + 취항 외항사)
     const AIRLINE_MASTER = [
-      // 한국 국적사
-      ["KE", "KAL", "대한항공"],
-      ["OZ", "AAR", "아시아나항공"],
-      ["7C", "JJA", "제주항공"],
-      ["LJ", "JIN", "진에어"],
-      ["TW", "TWB", "티웨이항공"],
-      ["BX", "ABL", "에어부산"],
-      ["RS", "ASV", "에어서울"],
-      ["ZE", "ESR", "이스타항공"],
-      ["YP", "APZ", "에어프레미아"],
-      ["4V", "KZR", "에어인천"],
-
-      // 일본
-      ["JL", "JAL", "일본항공"],
-      ["NH", "ANA", "전일본공수"],
-      ["MM", "APJ", "피치항공"],
-      ["NQ", "AJX", "에어재팬"],
-      ["GK", "JJP", "젯스타재팬"],
-      ["7G", "SFJ", "스타플라이어"],
-
-      // 중국 / 홍콩 / 마카오 / 대만
-      ["CA", "CCA", "중국국제항공"],
-      ["MU", "CES", "중국동방항공"],
-      ["CZ", "CSN", "중국남방항공"],
-      ["FM", "CSH", "상하이항공"],
-      ["MF", "CXA", "샤먼항공"],
-      ["9C", "CQH", "춘추항공"],
-      ["HU", "CHH", "하이난항공"],
-      ["CX", "CPA", "캐세이퍼시픽"],
-      ["UO", "HKE", "홍콩익스프레스"],
-      ["HX", "CRK", "홍콩항공"],
-      ["NX", "AMU", "에어마카오"],
-      ["CI", "CAL", "중화항공"],
-      ["BR", "EVA", "에바항공"],
-      ["IT", "TTW", "타이거에어대만"],
-
-      // 동남아 / 남아시아 / 중앙아시아
-      ["SQ", "SIA", "싱가포르항공"],
-      ["TR", "TGW", "스쿠트항공"],
-      ["TG", "THA", "타이항공"],
-      ["VJ", "VJC", "비엣젯항공"],
-      ["VN", "HVN", "베트남항공"],
-      ["PR", "PAL", "필리핀항공"],
-      ["5J", "CEB", "세부퍼시픽"],
-      ["Z2", "APG", "필리핀에어아시아"],
-      ["MH", "MAS", "말레이시아항공"],
-      ["AK", "AXM", "에어아시아"],
-      ["D7", "XAX", "에어아시아엑스"],
-      ["GA", "GIA", "가루다인도네시아"],
-      ["AI", "AIC", "에어인디아"],
-      ["HY", "UZB", "우즈베키스탄항공"],
-      ["KC", "KZR", "에어아스타나"],
-
-      // 미주 / 캐나다
-      ["DL", "DAL", "델타항공"],
-      ["UA", "UAL", "유나이티드항공"],
-      ["AA", "AAL", "아메리칸항공"],
-      ["HA", "HAL", "하와이안항공"],
-      ["AC", "ACA", "에어캐나다"],
-
-      // 유럽 / 중동 / 오세아니아
-      ["LH", "DLH", "루프트한자"],
-      ["AF", "AFR", "에어프랑스"],
-      ["KL", "KLM", "KLM네덜란드항공"],
-      ["BA", "BAW", "영국항공"],
-      ["AY", "FIN", "핀에어"],
-      ["LO", "LOT", "LOT폴란드항공"],
-      ["TK", "THY", "터키항공"],
-      ["EK", "UAE", "에미레이트항공"],
-      ["QR", "QTR", "카타르항공"],
-      ["EY", "ETD", "에티하드항공"],
-      ["QF", "QFA", "콴타스항공"]
+      ["KE", "KAL", "대한항공"], ["OZ", "AAR", "아시아나항공"], ["7C", "JJA", "제주항공"],
+      ["LJ", "JIN", "진에어"], ["TW", "TWB", "티웨이항공"], ["BX", "ABL", "에어부산"],
+      ["RS", "ASV", "에어서울"], ["ZE", "ESR", "이스타항공"], ["YP", "APZ", "에어프레미아"],
+      ["4V", "KZR", "에어인천"], ["WE", "PTA", "파라타항공"],
+      ["JL", "JAL", "일본항공"], ["NH", "ANA", "전일본공수"], ["MM", "APJ", "피치항공"],
+      ["NQ", "AJX", "에어재팬"], ["GK", "JJP", "젯스타재팬"], ["7G", "SFJ", "스타플라이어"],
+      ["ZG", "TZP", "집에어"],
+      ["CA", "CCA", "중국국제항공"], ["MU", "CES", "중국동방항공"], ["CZ", "CSN", "중국남방항공"],
+      ["FM", "CSH", "상하이항공"], ["MF", "CXA", "샤먼항공"], ["9C", "CQH", "춘추항공"],
+      ["HU", "CHH", "하이난항공"], ["ZH", "CSZ", "심천항공"], ["CX", "CPA", "캐세이퍼시픽"],
+      ["UO", "HKE", "홍콩익스프레스"], ["HX", "CRK", "홍콩항공"], ["NX", "AMU", "에어마카오"],
+      ["CI", "CAL", "중화항공"], ["BR", "EVA", "에바항공"], ["IT", "TTW", "타이거에어대만"],
+      ["SQ", "SIA", "싱가포르항공"], ["TR", "TGW", "스쿠트항공"], ["TG", "THA", "타이항공"],
+      ["VJ", "VJC", "비엣젯항공"], ["VN", "HVN", "베트남항공"], ["PR", "PAL", "필리핀항공"],
+      ["5J", "CEB", "세부퍼시픽"], ["Z2", "APG", "필리핀에어아시아"], ["MH", "MAS", "말레이시아항공"],
+      ["AK", "AXM", "에어아시아"], ["D7", "XAX", "에어아시아엑스"], ["GA", "GIA", "가루다인도네시아"],
+      ["AI", "AIC", "에어인디아"], ["HY", "UZB", "우즈베키스탄항공"], ["KC", "KZR", "에어아스타나"],
+      ["M0", "MNG", "에어로 몽골리아"],
+      ["DL", "DAL", "델타항공"], ["UA", "UAL", "유나이티드항공"], ["AA", "AAL", "아메리칸항공"],
+      ["HA", "HAL", "하와이안항공"], ["AC", "ACA", "에어캐나다"], ["LH", "DLH", "루프트한자"],
+      ["AF", "AFR", "에어프랑스"], ["KL", "KLM", "KLM네덜란드항공"], ["BA", "BAW", "영국항공"],
+      ["AY", "FIN", "핀에어"], ["LO", "LOT", "LOT폴란드항공"], ["TK", "THY", "터키항공"],
+      ["EK", "UAE", "에미레이트항공"], ["QR", "QTR", "카타르항공"], ["EY", "ETD", "에티하드항공"],
+      ["ET", "ETH", "에티오피아항공"], ["QF", "QFA", "콴타스항공"]
     ];
 
     const ICAO_TO_IATA = {};
@@ -225,19 +205,14 @@
     function formatFlightCode(flightId) {
       const raw = String(flightId || "").trim().toUpperCase();
       if (!raw || FLIGHT_CODE_MODE === "AS_IS") return raw;
-
       if (FLIGHT_CODE_MODE === "IATA") {
         const p3 = raw.slice(0, 3);
-        if (ICAO_TO_IATA[p3]) return ICAO_TO_IATA[p3] + raw.slice(3);
-        return raw;
+        return ICAO_TO_IATA[p3] ? ICAO_TO_IATA[p3] + raw.slice(3) : raw;
       }
-
       if (FLIGHT_CODE_MODE === "ICAO") {
         const p2 = raw.slice(0, 2);
-        if (IATA_TO_ICAO[p2]) return IATA_TO_ICAO[p2] + raw.slice(2);
-        return raw;
+        return IATA_TO_ICAO[p2] ? IATA_TO_ICAO[p2] + raw.slice(2) : raw;
       }
-
       return raw;
     }
 
@@ -249,10 +224,23 @@
       return CODE_TO_NAME[raw.slice(0, 3)] || CODE_TO_NAME[raw.slice(0, 2)] || raw.slice(0, 2);
     }
 
+    let currentMode = "ARRIVAL";
     let lastPayload = null;
-    let currentKind = "DEPARTURE";
+    let lastRenderKey = "";
 
-    function getNowKstParts() {
+    function getSeoulDateStr(nowMs = Date.now()) {
+      const parts = new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date(nowMs));
+      const map = {};
+      for (const p of parts) map[p.type] = p.value;
+      return `${map.year || "2026"}${String(map.month || "01").padStart(2, "0")}${String(map.day || "01").padStart(2, "0")}`;
+    }
+
+    function updateClock() {
       const now = new Date();
       const parts = new Intl.DateTimeFormat("ko-KR", {
         timeZone: "Asia/Seoul",
@@ -264,30 +252,43 @@
 
       const map = {};
       for (const p of parts) map[p.type] = p.value;
-
-      const hh = Number(map.hour || 0);
-      const mm = Number(map.minute || 0);
-      const ss = map.second || "00";
-      return {
-        hhmm: String(hh).padStart(2, "0") + String(mm).padStart(2, "0"),
-        clockText: `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${ss} KST`
-      };
+      const h = String(map.hour || "00").padStart(2, "0");
+      const m = String(map.minute || "00").padStart(2, "0");
+      const s = String(map.second || "00").padStart(2, "0");
+      document.getElementById("hud-clock").textContent = `${h}:${m}:${s} KST`;
     }
 
-    function updateClock() {
-      const { clockText } = getNowKstParts();
-      document.getElementById("hud-clock").textContent = clockText;
+    function normalizeHhmm(t) {
+      const digits = String(t || "").replace(/\D/g, "");
+      if (!digits) return "";
+      return digits.padStart(4, "0").slice(-4);
     }
 
     function formatHhmm(t) {
-      const s = String(t || "").padStart(4, "0");
+      const s = normalizeHhmm(t);
+      if (s.length !== 4) return "--:--";
       return `${s.slice(0, 2)}:${s.slice(2, 4)}`;
     }
 
-    // "202612161305" (한국 시각) -> 밀리초
-    function toMs(dt) {
-      const s = String(dt || "");
-      return Date.parse(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}T${s.slice(8, 10)}:${s.slice(10, 12)}:00+09:00`);
+    function toMs(flight) {
+      const dtDigits = String(flight?.dt || "").replace(/\D/g, "");
+      if (dtDigits.length >= 12) {
+        const ms = Date.parse(
+          `${dtDigits.slice(0, 4)}-${dtDigits.slice(4, 6)}-${dtDigits.slice(6, 8)}T${dtDigits.slice(8, 10)}:${dtDigits.slice(10, 12)}:00+09:00`
+        );
+        if (!Number.isNaN(ms)) return ms;
+      }
+
+      const hhmm = normalizeHhmm(flight?.time);
+      if (hhmm.length === 4) {
+        const ymd = (dtDigits.length >= 8 ? dtDigits.slice(0, 8) : getSeoulDateStr());
+        const ms = Date.parse(
+          `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}T${hhmm.slice(0, 2)}:${hhmm.slice(2, 4)}:00+09:00`
+        );
+        if (!Number.isNaN(ms)) return ms;
+      }
+
+      return NaN;
     }
 
     function esc(v) {
@@ -295,45 +296,85 @@
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     }
 
-    function renderActiveMode() {
+    function renderTicker() {
       if (!lastPayload) return;
 
-      const ticker = document.getElementById("flight-ticker");
-      const modeBadge = document.getElementById("hud-mode");
-      const isDep = currentKind === "DEPARTURE";
-      modeBadge.textContent = currentKind;
-      modeBadge.classList.toggle("arr-mode", !isDep);
+      const badge = document.getElementById("mode-badge");
+      const ticker = document.getElementById("ticker-track");
+      const isDep = currentMode === "DEPARTURE";
+
+      badge.textContent = currentMode;
+      badge.classList.toggle("dep", isDep);
 
       const now = Date.now();
-      // 30분 넘게 갱신이 안 되면 옛 정보를 내보내지 않는다
-      if (!(now - Date.parse(lastPayload.updatedAt) < STALE_MS)) {
+      const updatedMs = Date.parse(lastPayload.updatedAt || "");
+      const hasValidUpdatedAt = !Number.isNaN(updatedMs);
+      const age = hasValidUpdatedAt ? (now - updatedMs) : 0;
+
+      if (hasValidUpdatedAt && !(age < STALE_MS)) {
+        ticker.classList.remove("scrolling");
         ticker.innerHTML = `<span class="flight-item">운항 정보를 갱신하는 중입니다.</span>`;
+        lastRenderKey = "STALE";
         return;
       }
 
-      const list = (isDep ? lastPayload.departures : lastPayload.arrivals) || [];
-      const gap = (f) => Math.abs(toMs(f.dt) - now);
-      const picked = list
+      const rawList = (isDep ? lastPayload.departures : lastPayload.arrivals) || [];
+      if (!Array.isArray(rawList) || rawList.length === 0) {
+        ticker.classList.remove("scrolling");
+        ticker.innerHTML = `<span class="flight-item">표시할 ${isDep ? "출발" : "도착"} 데이터가 없습니다.</span>`;
+        lastRenderKey = `NO_DATA_${currentMode}`;
+        return;
+      }
+
+      const validList = rawList.filter((f) => !Number.isNaN(toMs(f)));
+      const sourceList = validList.length > 0 ? validList : rawList;
+
+      const gap = (f) => {
+        const ms = toMs(f);
+        return Number.isNaN(ms) ? Number.MAX_SAFE_INTEGER : Math.abs(ms - now);
+      };
+
+      let nearest = sourceList
         .filter((f) => gap(f) <= RANGE_MIN * 60 * 1000)
-        // 4편이 넘으면 지금 시각에 가까운 편부터 고른 뒤 시간순으로 표시
         .sort((a, b) => gap(a) - gap(b))
-        .slice(0, MAX_ITEMS)
-        .sort((a, b) => a.dt.localeCompare(b.dt));
+        .slice(0, MAX_ITEMS);
 
-      if (picked.length === 0) {
-        ticker.innerHTML = `<span class="flight-item">전후 ${RANGE_MIN}분 안에 ${isDep ? "출발" : "도착"}편이 없습니다.</span>`;
-        return;
+      if (nearest.length === 0) {
+        nearest = [...sourceList]
+          .sort((a, b) => gap(a) - gap(b))
+          .slice(0, MAX_ITEMS);
       }
 
-      ticker.innerHTML = picked.map((item) => `
+      nearest.sort((a, b) => normalizeHhmm(a.time).localeCompare(normalizeHhmm(b.time)));
+
+      const renderKey = `${currentMode}_${nearest.map((f) => `${f.time}_${f.flightId}_${f.remark}`).join("|")}`;
+      if (renderKey === lastRenderKey) return;
+      lastRenderKey = renderKey;
+
+      const itemsHtml = nearest.map((f) => {
+        const originText = f.origin || "출발지";
+        const destText = f.dest || "목적지";
+        const route = isDep ? `인천 → ${esc(destText)}` : `${esc(originText)} → 인천`;
+        const remarkHtml = f.remark ? `<span class="f-remark">${esc(f.remark)}</span>` : "";
+        const displayCode = formatFlightCode(f.flightId);
+        const displayAirline = resolveAirlineName(f.flightId, f.airline);
+        return `
           <span class="flight-item">
-            <span>${formatHhmm(item.time)}</span>
-            <span class="flight-no">${esc(formatFlightCode(item.flightId))}</span>
-            <span>${esc(resolveAirlineName(item.flightId, item.airline))}</span>
-            <span>${esc(isDep ? item.dest : item.origin)}${isDep ? "행" : "발"}</span>
-            ${item.remark ? `<span class="remark">${esc(item.remark)}</span>` : ""}
+            <span class="f-time">${formatHhmm(f.time)}</span>
+            <span class="f-code">${esc(displayCode)}</span>
+            <span class="f-airline">${esc(displayAirline)}</span>
+            <span class="f-route">${route}</span>
+            ${remarkHtml}
           </span>
-        `).join("");
+        `;
+      }).join("");
+
+      ticker.classList.remove("scrolling");
+      ticker.innerHTML = itemsHtml + itemsHtml;
+      const durationSec = Math.max(24, nearest.length * 6);
+      ticker.style.setProperty("--duration", `${durationSec}s`);
+      void ticker.offsetWidth;
+      ticker.classList.add("scrolling");
     }
 
     async function loadFlights() {
@@ -341,65 +382,24 @@
         const res = await fetch(`${FLIGHTS_URL}?_=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         lastPayload = await res.json();
-        renderActiveMode();
+        renderTicker();
       } catch (err) {
-        if (lastPayload) {
-          renderActiveMode();
-        } else {
-          document.getElementById("flight-ticker").innerHTML =
-            `<span class="flight-item">flights.json 연결 확인 중 (${err.message})</span>`;
+        if (!lastPayload) {
+          const ticker = document.getElementById("ticker-track");
+          ticker.classList.remove("scrolling");
+          ticker.innerHTML = `<span class="flight-item">운항 데이터 연결 확인 중 (${esc(err.message)})</span>`;
         }
       }
     }
 
     updateClock();
     setInterval(updateClock, 1000);
-
     loadFlights();
     setInterval(loadFlights, 10000);
-
-    // 현재 화면이 아래로 빠지는 동시에 다음 화면이 위에서 따라 내려온다
-    function switchMode() {
-      const bar = document.getElementById("incheon-hud-bar");
-      const parts = [document.getElementById("hud-mode"), document.getElementById("flight-ticker")];
-
-      // 바꾸기 전 화면의 복사본을 같은 자리에 겹쳐 둔다
-      const barBox = bar.getBoundingClientRect();
-      const ghosts = parts.map((el) => {
-        const box = el.getBoundingClientRect();
-        const ghost = el.cloneNode(true);
-        ghost.removeAttribute("id");
-        Object.assign(ghost.style, {
-          position: "absolute",
-          margin: "0",
-          left: `${box.left - barBox.left - bar.clientLeft}px`,
-          top: `${box.top - barBox.top - bar.clientTop}px`,
-          width: `${box.width}px`,
-          height: `${box.height}px`
-        });
-        return ghost;
-      });
-
-      currentKind = currentKind === "DEPARTURE" ? "ARRIVAL" : "DEPARTURE";
-      renderActiveMode();
-      ghosts.forEach((ghost) => bar.appendChild(ghost));
-
-      // 두 화면이 SHIFT 간격을 두고 함께 움직인다 (옛 화면은 흐려지고 새 화면은 또렷해짐)
-      const SHIFT = 32;
-      const options = { duration: SLIDE_MS, easing: "ease-in-out" };
-      const move = (el, from, to, fromOpacity, toOpacity) => el.animate([
-        { transform: `translateY(${from}px)`, opacity: fromOpacity },
-        { transform: `translateY(${to}px)`, opacity: toOpacity }
-      ], options);
-      parts.forEach((el) => move(el, -SHIFT, 0, 0, 1));
-      ghosts.forEach((ghost) => {
-        // 끝난 뒤 복사본이 다시 보이지 않도록 고정한 후 삭제
-        ghost.style.opacity = "0";
-        move(ghost, 0, SHIFT, 1, 0).onfinish = () => ghost.remove();
-      });
-    }
-
-    setInterval(switchMode, MODE_SWITCH_MS);
+    setInterval(() => {
+      currentMode = currentMode === "ARRIVAL" ? "DEPARTURE" : "ARRIVAL";
+      renderTicker();
+    }, MODE_SWITCH_MS);
   </script>
 </body>
 </html>
