@@ -1,89 +1,62 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-18T01:11:22+09:00",
+  "updatedAt": "2026-12-18T02:43:16+09:00",
   "arrivals": [
     {
-      "dt": "202612180044",
-      "time": "0044",
-      "airline": "트리니티항공",
-      "flightId": "TW642",
-      "origin": "마카오",
+      "dt": "202612180216",
+      "time": "0216",
+      "airline": "대한항공",
+      "flightId": "KE740",
+      "origin": "오사카/ 간사이",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "dt": "202612180058",
-      "time": "0058",
-      "airline": "세부퍼시픽항공",
-      "flightId": "5J188",
-      "origin": "마닐라",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612180117",
-      "time": "0117",
-      "airline": "트리니티항공",
-      "flightId": "TW308",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": "착륙"
-    },
-    {
-      "dt": "202612180126",
-      "time": "0126",
-      "airline": "홍콩항공",
-      "flightId": "HX624",
-      "origin": "홍콩",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612180128",
-      "time": "0128",
-      "airline": "비엣젯항공",
-      "flightId": "VJ978",
-      "origin": "푸꾸옥",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612180135",
-      "time": "0135",
-      "airline": "진에어",
-      "flightId": "LJ384",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612180143",
-      "time": "0143",
-      "airline": "홍콩익스프레스",
-      "flightId": "UO614",
-      "origin": "홍콩",
+      "dt": "202612180312",
+      "time": "0312",
+      "airline": "대한항공",
+      "flightId": "KE438",
+      "origin": "자카르타/수카르노하타",
       "dest": "인천",
       "remark": ""
     }
   ],
   "departures": [
     {
-      "dt": "202612180052",
-      "time": "0052",
-      "airline": "에티오피아항공",
-      "flightId": "ET673",
+      "dt": "202612180213",
+      "time": "0213",
+      "airline": "세부퍼시픽항공",
+      "flightId": "5J187",
       "origin": "인천",
-      "dest": "아디스아바바/볼레",
+      "dest": "마닐라",
       "remark": "출발"
     },
     {
-      "dt": "202612180145",
-      "time": "0145",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G455",
+      "dt": "202612180223",
+      "time": "0223",
+      "airline": "홍콩익스프레스",
+      "flightId": "UO615",
+      "origin": "인천",
+      "dest": "홍콩",
+      "remark": "출발"
+    },
+    {
+      "dt": "202612180237",
+      "time": "0237",
+      "airline": "홍콩항공",
+      "flightId": "HX625",
+      "origin": "인천",
+      "dest": "홍콩",
+      "remark": "출발"
+    },
+    {
+      "dt": "202612180240",
+      "time": "0240",
+      "airline": "비엣젯항공",
+      "flightId": "VJ979",
       "origin": "인천",
       "dest": "푸꾸옥",
-      "remark": "탑승중"
+      "remark": "지연"
     }
   ]
 }
