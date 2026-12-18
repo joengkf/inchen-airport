@@ -1,25 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-19T00:41:21+09:00",
+  "updatedAt": "2026-12-19T00:51:51+09:00",
   "arrivals": [
-    {
-      "dt": "202612190011",
-      "time": "0011",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G454",
-      "origin": "푸꾸옥",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612190015",
-      "time": "0015",
-      "airline": "중국동방항공",
-      "flightId": "MU5051Y",
-      "origin": "상하이/푸동",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612190025",
       "time": "0025",
@@ -39,26 +21,8 @@
       "remark": "도착"
     },
     {
-      "dt": "202612190112",
-      "time": "0112",
-      "airline": "트리니티항공",
-      "flightId": "TW250",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "지연"
-    },
-    {
-      "dt": "202612190114",
-      "time": "0114",
-      "airline": "트리니티항공",
-      "flightId": "TW308",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612190119",
-      "time": "0119",
+      "dt": "202612190115",
+      "time": "0115",
       "airline": "세부퍼시픽항공",
       "flightId": "5J188",
       "origin": "마닐라",
@@ -71,6 +35,24 @@
       "airline": "홍콩항공",
       "flightId": "HX624",
       "origin": "홍콩",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190123",
+      "time": "0123",
+      "airline": "트리니티항공",
+      "flightId": "TW250",
+      "origin": "도쿄/나리타",
+      "dest": "인천",
+      "remark": "지연"
+    },
+    {
+      "dt": "202612190124",
+      "time": "0124",
+      "airline": "트리니티항공",
+      "flightId": "TW308",
+      "origin": "오사카/ 간사이",
       "dest": "인천",
       "remark": ""
     },
@@ -91,18 +73,18 @@
       "origin": "홍콩",
       "dest": "인천",
       "remark": ""
+    },
+    {
+      "dt": "202612190149",
+      "time": "0149",
+      "airline": "트리니티항공",
+      "flightId": "TW642",
+      "origin": "마카오",
+      "dest": "인천",
+      "remark": ""
     }
   ],
   "departures": [
-    {
-      "dt": "202612190020",
-      "time": "0020",
-      "airline": "카타르항공",
-      "flightId": "QR859",
-      "origin": "인천",
-      "dest": "도하",
-      "remark": "출발"
-    },
     {
       "dt": "202612190030",
       "time": "0030",
@@ -119,7 +101,7 @@
       "flightId": "EY827",
       "origin": "인천",
       "dest": "아부다비",
-      "remark": "마감예정"
+      "remark": "탑승마감"
     },
     {
       "dt": "202612190124",
@@ -129,6 +111,15 @@
       "origin": "인천",
       "dest": "아디스아바바/볼레",
       "remark": "지연"
+    },
+    {
+      "dt": "202612190145",
+      "time": "0145",
+      "airline": "썬푸꾸옥항공",
+      "flightId": "9G455",
+      "origin": "인천",
+      "dest": "푸꾸옥",
+      "remark": "탑승준비"
     }
   ]
 }
