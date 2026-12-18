@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-19T00:21:22+09:00",
+  "updatedAt": "2026-12-19T00:31:21+09:00",
   "arrivals": [
     {
       "dt": "202612190008",
@@ -36,16 +36,16 @@
       "flightId": "CX426",
       "origin": "홍콩",
       "dest": "인천",
-      "remark": "착륙"
+      "remark": "도착"
     },
     {
-      "dt": "202612190035",
-      "time": "0035",
+      "dt": "202612190036",
+      "time": "0036",
       "airline": "에티오피아항공",
       "flightId": "ET673Y",
       "origin": "도쿄/나리타",
       "dest": "인천",
-      "remark": ""
+      "remark": "착륙"
     },
     {
       "dt": "202612190112",
@@ -64,36 +64,45 @@
       "origin": "오사카/ 간사이",
       "dest": "인천",
       "remark": ""
+    },
+    {
+      "dt": "202612190119",
+      "time": "0119",
+      "airline": "세부퍼시픽항공",
+      "flightId": "5J188",
+      "origin": "마닐라",
+      "dest": "인천",
+      "remark": "지연"
+    },
+    {
+      "dt": "202612190122",
+      "time": "0122",
+      "airline": "홍콩항공",
+      "flightId": "HX624",
+      "origin": "홍콩",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190129",
+      "time": "0129",
+      "airline": "진에어",
+      "flightId": "LJ384",
+      "origin": "오사카/ 간사이",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190131",
+      "time": "0131",
+      "airline": "홍콩익스프레스",
+      "flightId": "UO614",
+      "origin": "홍콩",
+      "dest": "인천",
+      "remark": ""
     }
   ],
   "departures": [
-    {
-      "dt": "202612182355",
-      "time": "2355",
-      "airline": "터키항공",
-      "flightId": "TK091",
-      "origin": "인천",
-      "dest": "이스탄불",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612182355",
-      "time": "2355",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G411",
-      "origin": "인천",
-      "dest": "하노이",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612190000",
-      "time": "0000",
-      "airline": "몽골항공",
-      "flightId": "OM308Y",
-      "origin": "인천",
-      "dest": "신 울란바타르",
-      "remark": "출발"
-    },
     {
       "dt": "202612190003",
       "time": "0003",
@@ -137,7 +146,7 @@
       "flightId": "IT603",
       "origin": "인천",
       "dest": "타이베이",
-      "remark": "탑승마감"
+      "remark": "출발"
     },
     {
       "dt": "202612190115",
@@ -146,7 +155,16 @@
       "flightId": "EY827",
       "origin": "인천",
       "dest": "아부다비",
-      "remark": "탑승준비"
+      "remark": "탑승중"
+    },
+    {
+      "dt": "202612190124",
+      "time": "0124",
+      "airline": "에티오피아항공",
+      "flightId": "ET673",
+      "origin": "인천",
+      "dest": "아디스아바바/볼레",
+      "remark": "지연"
     }
   ]
 }
