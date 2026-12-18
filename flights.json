@@ -1,34 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-18T23:51:18+09:00",
+  "updatedAt": "2026-12-19T00:01:24+09:00",
   "arrivals": [
-    {
-      "dt": "202612182327",
-      "time": "2327",
-      "airline": "산동항공",
-      "flightId": "SC4623",
-      "origin": "칭다오",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612182328",
-      "time": "2328",
-      "airline": "에어서울",
-      "flightId": "RS380",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612182329",
-      "time": "2329",
-      "airline": "타이거에어 타이완",
-      "flightId": "IT602",
-      "origin": "타이베이",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612182337",
       "time": "2337",
@@ -57,8 +30,26 @@
       "remark": "도착"
     },
     {
-      "dt": "202612190005",
-      "time": "0005",
+      "dt": "202612190011",
+      "time": "0011",
+      "airline": "대한항공",
+      "flightId": "KE2446",
+      "origin": "앵커리지",
+      "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612190012",
+      "time": "0012",
+      "airline": "썬푸꾸옥항공",
+      "flightId": "9G454",
+      "origin": "푸꾸옥",
+      "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612190016",
+      "time": "0016",
       "airline": "중국동방항공",
       "flightId": "MU5051Y",
       "origin": "상하이/푸동",
@@ -66,70 +57,25 @@
       "remark": ""
     },
     {
-      "dt": "202612190018",
-      "time": "0018",
-      "airline": "대한항공",
-      "flightId": "KE2446",
-      "origin": "앵커리지",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612190021",
-      "time": "0021",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G454",
-      "origin": "푸꾸옥",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
       "dt": "202612190029",
       "time": "0029",
+      "airline": "에티오피아항공",
+      "flightId": "ET673Y",
+      "origin": "도쿄/나리타",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190037",
+      "time": "0037",
       "airline": "캐세이퍼시픽항공",
       "flightId": "CX426",
       "origin": "홍콩",
       "dest": "인천",
       "remark": ""
-    },
-    {
-      "dt": "202612190032",
-      "time": "0032",
-      "airline": "에티오피아항공",
-      "flightId": "ET673",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": ""
     }
   ],
   "departures": [
-    {
-      "dt": "202612182321",
-      "time": "2321",
-      "airline": "대한항공",
-      "flightId": "KE647",
-      "origin": "인천",
-      "dest": "싱가포르",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612182323",
-      "time": "2323",
-      "airline": "진에어",
-      "flightId": "LJ903",
-      "origin": "인천",
-      "dest": "괌",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612182325",
-      "time": "2325",
-      "airline": "이스타항공",
-      "flightId": "ZE871",
-      "origin": "인천",
-      "dest": "상하이/푸동",
-      "remark": "출발"
-    },
     {
       "dt": "202612182331",
       "time": "2331",
@@ -160,38 +106,47 @@
     {
       "dt": "202612182355",
       "time": "2355",
-      "airline": "젯스타",
-      "flightId": "JQ048",
-      "origin": "인천",
-      "dest": "시드니",
-      "remark": "지연"
-    },
-    {
-      "dt": "202612182355",
-      "time": "2355",
-      "airline": "몽골항공",
-      "flightId": "OM308",
-      "origin": "인천",
-      "dest": "신 울란바타르",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612190005",
-      "time": "0005",
       "airline": "터키항공",
       "flightId": "TK091",
       "origin": "인천",
       "dest": "이스탄불",
-      "remark": "탑승마감"
+      "remark": "출발"
     },
     {
-      "dt": "202612190010",
-      "time": "0010",
+      "dt": "202612182355",
+      "time": "2355",
+      "airline": "썬푸꾸옥항공",
+      "flightId": "9G411",
+      "origin": "인천",
+      "dest": "하노이",
+      "remark": "출발"
+    },
+    {
+      "dt": "202612190000",
+      "time": "0000",
+      "airline": "몽골항공",
+      "flightId": "OM308Y",
+      "origin": "인천",
+      "dest": "신 울란바타르",
+      "remark": "출발"
+    },
+    {
+      "dt": "202612190001",
+      "time": "0001",
       "airline": "썬푸꾸옥항공",
       "flightId": "9G401",
       "origin": "인천",
       "dest": "호찌민",
-      "remark": "마감예정"
+      "remark": "출발"
+    },
+    {
+      "dt": "202612190005",
+      "time": "0005",
+      "airline": "젯스타",
+      "flightId": "JQ048Y",
+      "origin": "인천",
+      "dest": "시드니",
+      "remark": "탑승마감"
     },
     {
       "dt": "202612190010",
@@ -200,15 +155,6 @@
       "flightId": "MH039",
       "origin": "인천",
       "dest": "쿠알라룸푸르",
-      "remark": "탑승마감"
-    },
-    {
-      "dt": "202612190015",
-      "time": "0015",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G411",
-      "origin": "인천",
-      "dest": "하노이",
       "remark": "탑승마감"
     },
     {
@@ -227,7 +173,7 @@
       "flightId": "IT603",
       "origin": "인천",
       "dest": "타이베이",
-      "remark": "탑승준비"
+      "remark": "탑승중"
     }
   ]
 }
