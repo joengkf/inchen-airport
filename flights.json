@@ -1,16 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-19T02:01:19+09:00",
+  "updatedAt": "2026-12-19T02:11:19+09:00",
   "arrivals": [
-    {
-      "dt": "202612190134",
-      "time": "0134",
-      "airline": "홍콩익스프레스",
-      "flightId": "UO614",
-      "origin": "홍콩",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612190144",
       "time": "0144",
@@ -65,7 +56,7 @@
       "flightId": "UO615",
       "origin": "인천",
       "dest": "홍콩",
-      "remark": "탑승중"
+      "remark": "탑승마감"
     },
     {
       "dt": "202612190235",
@@ -74,7 +65,7 @@
       "flightId": "HX625",
       "origin": "인천",
       "dest": "홍콩",
-      "remark": "탑승중"
+      "remark": "마감예정"
     }
   ]
 }
