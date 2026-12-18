@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-19T01:31:21+09:00",
+  "updatedAt": "2026-12-19T01:41:24+09:00",
   "arrivals": [
     {
       "dt": "202612190113",
@@ -54,16 +54,16 @@
       "flightId": "UO614",
       "origin": "홍콩",
       "dest": "인천",
-      "remark": "착륙"
+      "remark": "도착"
     },
     {
-      "dt": "202612190144",
-      "time": "0144",
+      "dt": "202612190146",
+      "time": "0146",
       "airline": "트리니티항공",
       "flightId": "TW642",
       "origin": "마카오",
       "dest": "인천",
-      "remark": ""
+      "remark": "착륙"
     },
     {
       "dt": "202612190217",
@@ -76,15 +76,6 @@
     }
   ],
   "departures": [
-    {
-      "dt": "202612190105",
-      "time": "0105",
-      "airline": "에티하드 항공",
-      "flightId": "EY827",
-      "origin": "인천",
-      "dest": "아부다비",
-      "remark": "출발"
-    },
     {
       "dt": "202612190124",
       "time": "0124",
@@ -110,7 +101,7 @@
       "flightId": "CX427",
       "origin": "인천",
       "dest": "홍콩",
-      "remark": "탑승중"
+      "remark": "탑승마감"
     },
     {
       "dt": "202612190215",
@@ -126,6 +117,15 @@
       "time": "0225",
       "airline": "홍콩익스프레스",
       "flightId": "UO615",
+      "origin": "인천",
+      "dest": "홍콩",
+      "remark": ""
+    },
+    {
+      "dt": "202612190235",
+      "time": "0235",
+      "airline": "홍콩항공",
+      "flightId": "HX625",
       "origin": "인천",
       "dest": "홍콩",
       "remark": ""
