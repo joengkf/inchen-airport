@@ -1,53 +1,61 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-19T02:41:22+09:00",
+  "updatedAt": "2026-12-19T03:13:15+09:00",
   "arrivals": [
     {
-      "dt": "202612190220",
-      "time": "0220",
-      "airline": "대한항공",
-      "flightId": "KE740",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612190313",
-      "time": "0313",
+      "dt": "202612190309",
+      "time": "0309",
       "airline": "대한항공",
       "flightId": "KE438",
       "origin": "자카르타/수카르노하타",
       "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612190354",
+      "time": "0354",
+      "airline": "대한항공",
+      "flightId": "KE696",
+      "origin": "카트만두",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190356",
+      "time": "0356",
+      "airline": "대한항공",
+      "flightId": "KE738",
+      "origin": "오사카/ 간사이",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190400",
+      "time": "0400",
+      "airline": "비엣젯항공",
+      "flightId": "VJ976",
+      "origin": "푸꾸옥",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190409",
+      "time": "0409",
+      "airline": "베트남항공",
+      "flightId": "VN440",
+      "origin": "나트랑",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612190412",
+      "time": "0412",
+      "airline": "진에어",
+      "flightId": "LJ082",
+      "origin": "다낭",
+      "dest": "인천",
       "remark": ""
     }
   ],
-  "departures": [
-    {
-      "dt": "202612190223",
-      "time": "0223",
-      "airline": "홍콩익스프레스",
-      "flightId": "UO615",
-      "origin": "인천",
-      "dest": "홍콩",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612190230",
-      "time": "0230",
-      "airline": "홍콩항공",
-      "flightId": "HX625",
-      "origin": "인천",
-      "dest": "홍콩",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612190236",
-      "time": "0236",
-      "airline": "세부퍼시픽항공",
-      "flightId": "5J187",
-      "origin": "인천",
-      "dest": "마닐라",
-      "remark": "출발"
-    }
-  ]
+  "departures": []
 }
