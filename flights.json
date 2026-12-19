@@ -1,25 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-20T01:01:24+09:00",
+  "updatedAt": "2026-12-20T01:11:21+09:00",
   "arrivals": [
-    {
-      "dt": "202612200033",
-      "time": "0033",
-      "airline": "세부퍼시픽항공",
-      "flightId": "5J188",
-      "origin": "마닐라",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612200034",
-      "time": "0034",
-      "airline": "트리니티항공",
-      "flightId": "TW642",
-      "origin": "마카오",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612200041",
       "time": "0041",
@@ -30,17 +12,17 @@
       "remark": "도착"
     },
     {
-      "dt": "202612200120",
-      "time": "0120",
+      "dt": "202612200121",
+      "time": "0121",
       "airline": "트리니티항공",
       "flightId": "TW308",
       "origin": "오사카/ 간사이",
       "dest": "인천",
-      "remark": ""
+      "remark": "착륙"
     },
     {
-      "dt": "202612200129",
-      "time": "0129",
+      "dt": "202612200124",
+      "time": "0124",
       "airline": "홍콩항공",
       "flightId": "HX624",
       "origin": "홍콩",
@@ -48,20 +30,20 @@
       "remark": ""
     },
     {
-      "dt": "202612200130",
-      "time": "0130",
-      "airline": "홍콩익스프레스",
-      "flightId": "UO614",
-      "origin": "홍콩",
+      "dt": "202612200125",
+      "time": "0125",
+      "airline": "진에어",
+      "flightId": "LJ384",
+      "origin": "오사카/ 간사이",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612200130",
-      "time": "0130",
-      "airline": "진에어",
-      "flightId": "LJ384",
-      "origin": "오사카/ 간사이",
+      "dt": "202612200140",
+      "time": "0140",
+      "airline": "홍콩익스프레스",
+      "flightId": "UO614",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": ""
     },
@@ -128,7 +110,7 @@
       "flightId": "CX427",
       "origin": "인천",
       "dest": "홍콩",
-      "remark": "탑승준비"
+      "remark": "탑승중"
     }
   ]
 }
