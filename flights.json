@@ -1,25 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-20T00:11:20+09:00",
+  "updatedAt": "2026-12-20T00:21:21+09:00",
   "arrivals": [
-    {
-      "dt": "202612192347",
-      "time": "2347",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G454",
-      "origin": "푸꾸옥",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612192349",
-      "time": "2349",
-      "airline": "대한항공",
-      "flightId": "KE714",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612192352",
       "time": "2352",
@@ -30,13 +12,13 @@
       "remark": "도착"
     },
     {
-      "dt": "202612200023",
-      "time": "0023",
+      "dt": "202612200020",
+      "time": "0020",
       "airline": "캐세이퍼시픽항공",
       "flightId": "CX426",
       "origin": "홍콩",
       "dest": "인천",
-      "remark": "착륙"
+      "remark": "도착"
     },
     {
       "dt": "202612200027",
@@ -45,34 +27,34 @@
       "flightId": "7C8404",
       "origin": "칭다오",
       "dest": "인천",
-      "remark": ""
+      "remark": "착륙"
     },
     {
-      "dt": "202612200039",
-      "time": "0039",
+      "dt": "202612200030",
+      "time": "0030",
+      "airline": "말레이시아 항공",
+      "flightId": "MH038Y",
+      "origin": "쿠알라룸푸르",
+      "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612200031",
+      "time": "0031",
+      "airline": "세부퍼시픽항공",
+      "flightId": "5J188",
+      "origin": "마닐라",
+      "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612200034",
+      "time": "0034",
       "airline": "트리니티항공",
       "flightId": "TW642",
       "origin": "마카오",
       "dest": "인천",
       "remark": ""
-    },
-    {
-      "dt": "202612200040",
-      "time": "0040",
-      "airline": "세부퍼시픽항공",
-      "flightId": "5J188",
-      "origin": "마닐라",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612200040",
-      "time": "0040",
-      "airline": "말레이시아 항공",
-      "flightId": "MH038Y",
-      "origin": "쿠알라룸푸르",
-      "dest": "인천",
-      "remark": "지연"
     },
     {
       "dt": "202612200049",
@@ -82,18 +64,18 @@
       "origin": "도쿄/나리타",
       "dest": "인천",
       "remark": ""
+    },
+    {
+      "dt": "202612200115",
+      "time": "0115",
+      "airline": "트리니티항공",
+      "flightId": "TW308",
+      "origin": "오사카/ 간사이",
+      "dest": "인천",
+      "remark": ""
     }
   ],
   "departures": [
-    {
-      "dt": "202612192349",
-      "time": "2349",
-      "airline": "터키항공",
-      "flightId": "TK091",
-      "origin": "인천",
-      "dest": "이스탄불",
-      "remark": "출발"
-    },
     {
       "dt": "202612192354",
       "time": "2354",
@@ -104,40 +86,40 @@
       "remark": "출발"
     },
     {
-      "dt": "202612200005",
-      "time": "0005",
-      "airline": "몽골항공",
-      "flightId": "OM308Y",
-      "origin": "인천",
-      "dest": "신 울란바타르",
-      "remark": "탑승마감"
-    },
-    {
       "dt": "202612200010",
       "time": "0010",
       "airline": "에티오피아항공",
       "flightId": "ET673",
       "origin": "인천",
       "dest": "아디스아바바/볼레",
-      "remark": "탑승준비"
+      "remark": "탑승중"
     },
     {
-      "dt": "202612200015",
-      "time": "0015",
-      "airline": "썬푸꾸옥항공",
-      "flightId": "9G411",
+      "dt": "202612200014",
+      "time": "0014",
+      "airline": "몽골항공",
+      "flightId": "OM308Y",
       "origin": "인천",
-      "dest": "하노이",
-      "remark": "마감예정"
+      "dest": "신 울란바타르",
+      "remark": "출발"
     },
     {
-      "dt": "202612200020",
-      "time": "0020",
+      "dt": "202612200014",
+      "time": "0014",
       "airline": "카타르항공",
       "flightId": "QR859",
       "origin": "인천",
       "dest": "도하",
-      "remark": "탑승마감"
+      "remark": "출발"
+    },
+    {
+      "dt": "202612200020",
+      "time": "0020",
+      "airline": "썬푸꾸옥항공",
+      "flightId": "9G411",
+      "origin": "인천",
+      "dest": "하노이",
+      "remark": "출발"
     },
     {
       "dt": "202612200025",
@@ -155,7 +137,7 @@
       "flightId": "IT603",
       "origin": "인천",
       "dest": "타이베이",
-      "remark": "탑승준비"
+      "remark": "탑승중"
     }
   ]
 }
