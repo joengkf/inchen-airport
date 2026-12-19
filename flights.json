@@ -1,16 +1,7 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-20T03:11:22+09:00",
+  "updatedAt": "2026-12-20T03:21:23+09:00",
   "arrivals": [
-    {
-      "dt": "202612200243",
-      "time": "0243",
-      "airline": "비엣젯항공",
-      "flightId": "VJ874Y",
-      "origin": "다낭",
-      "dest": "인천",
-      "remark": "도착"
-    },
     {
       "dt": "202612200300",
       "time": "0300",
@@ -21,13 +12,13 @@
       "remark": "도착"
     },
     {
-      "dt": "202612200320",
-      "time": "0320",
+      "dt": "202612200318",
+      "time": "0318",
       "airline": "대한항공",
       "flightId": "KE164",
       "origin": "장가계",
       "dest": "인천",
-      "remark": ""
+      "remark": "도착"
     },
     {
       "dt": "202612200351",
@@ -39,11 +30,29 @@
       "remark": ""
     },
     {
-      "dt": "202612200408",
-      "time": "0408",
+      "dt": "202612200406",
+      "time": "0406",
       "airline": "대한항공",
       "flightId": "KE146",
       "origin": "장사",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200409",
+      "time": "0409",
+      "airline": "베트남항공",
+      "flightId": "VN440",
+      "origin": "나트랑",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200409",
+      "time": "0409",
+      "airline": "대한항공",
+      "flightId": "KE756",
+      "origin": "도쿄/하네다",
       "dest": "인천",
       "remark": ""
     },
@@ -53,6 +62,42 @@
       "airline": "제주항공",
       "flightId": "7C2104",
       "origin": "마닐라",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200412",
+      "time": "0412",
+      "airline": "비엣젯항공",
+      "flightId": "VJ976",
+      "origin": "푸꾸옥",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200412",
+      "time": "0412",
+      "airline": "에어부산",
+      "flightId": "BX104",
+      "origin": "나트랑",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200417",
+      "time": "0417",
+      "airline": "진에어",
+      "flightId": "LJ082",
+      "origin": "다낭",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200421",
+      "time": "0421",
+      "airline": "대한항공",
+      "flightId": "KE864",
+      "origin": "베이징/서우두",
       "dest": "인천",
       "remark": ""
     }
@@ -66,6 +111,15 @@
       "origin": "인천",
       "dest": "싱가포르",
       "remark": "출발"
+    },
+    {
+      "dt": "202612200415",
+      "time": "0415",
+      "airline": "비엣젯항공",
+      "flightId": "VJ875Y",
+      "origin": "인천",
+      "dest": "다낭",
+      "remark": "탑승준비"
     }
   ]
 }
