@@ -1,28 +1,19 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-20T02:27:07+09:00",
+  "updatedAt": "2026-12-20T02:51:22+09:00",
   "arrivals": [
     {
-      "dt": "202612200216",
-      "time": "0216",
-      "airline": "대한항공",
-      "flightId": "KE740",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612200255",
-      "time": "0255",
+      "dt": "202612200243",
+      "time": "0243",
       "airline": "비엣젯항공",
       "flightId": "VJ874Y",
       "origin": "다낭",
       "dest": "인천",
-      "remark": ""
+      "remark": "도착"
     },
     {
-      "dt": "202612200302",
-      "time": "0302",
+      "dt": "202612200257",
+      "time": "0257",
       "airline": "대한항공",
       "flightId": "KE438",
       "origin": "자카르타/수카르노하타",
@@ -41,35 +32,8 @@
   ],
   "departures": [
     {
-      "dt": "202612200204",
-      "time": "0204",
-      "airline": "말레이시아 항공",
-      "flightId": "MH039",
-      "origin": "인천",
-      "dest": "쿠알라룸푸르",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612200217",
-      "time": "0217",
-      "airline": "세부퍼시픽항공",
-      "flightId": "5J187",
-      "origin": "인천",
-      "dest": "마닐라",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612200217",
-      "time": "0217",
-      "airline": "홍콩익스프레스",
-      "flightId": "UO615",
-      "origin": "인천",
-      "dest": "홍콩",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612200226",
-      "time": "0226",
+      "dt": "202612200228",
+      "time": "0228",
       "airline": "홍콩항공",
       "flightId": "HX625",
       "origin": "인천",
