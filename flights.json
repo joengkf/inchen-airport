@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-20T01:21:21+09:00",
+  "updatedAt": "2026-12-20T01:31:23+09:00",
   "arrivals": [
     {
       "dt": "202612200119",
@@ -27,37 +27,37 @@
       "flightId": "HX624",
       "origin": "홍콩",
       "dest": "인천",
-      "remark": "착륙"
+      "remark": "도착"
     },
     {
-      "dt": "202612200130",
-      "time": "0130",
+      "dt": "202612200129",
+      "time": "0129",
       "airline": "홍콩익스프레스",
       "flightId": "UO614",
       "origin": "홍콩",
       "dest": "인천",
-      "remark": "착륙"
+      "remark": "도착"
     },
     {
-      "dt": "202612200151",
-      "time": "0151",
+      "dt": "202612200148",
+      "time": "0148",
       "airline": "스쿠트 항공",
       "flightId": "TR872Y",
       "origin": "싱가포르",
       "dest": "인천",
       "remark": "지연"
+    },
+    {
+      "dt": "202612200216",
+      "time": "0216",
+      "airline": "대한항공",
+      "flightId": "KE740",
+      "origin": "오사카/ 간사이",
+      "dest": "인천",
+      "remark": ""
     }
   ],
   "departures": [
-    {
-      "dt": "202612200058",
-      "time": "0058",
-      "airline": "에티오피아항공",
-      "flightId": "ET673",
-      "origin": "인천",
-      "dest": "아디스아바바/볼레",
-      "remark": "출발"
-    },
     {
       "dt": "202612200130",
       "time": "0130",
@@ -74,7 +74,7 @@
       "flightId": "9G455",
       "origin": "인천",
       "dest": "푸꾸옥",
-      "remark": "탑승중"
+      "remark": "마감예정"
     },
     {
       "dt": "202612200155",
@@ -92,7 +92,16 @@
       "flightId": "5J187",
       "origin": "인천",
       "dest": "마닐라",
-      "remark": "탑승준비"
+      "remark": "탑승중"
+    },
+    {
+      "dt": "202612200225",
+      "time": "0225",
+      "airline": "홍콩익스프레스",
+      "flightId": "UO615",
+      "origin": "인천",
+      "dest": "홍콩",
+      "remark": ""
     }
   ]
 }
