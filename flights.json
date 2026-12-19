@@ -1,6 +1,6 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-20T03:01:27+09:00",
+  "updatedAt": "2026-12-20T03:11:22+09:00",
   "arrivals": [
     {
       "dt": "202612200243",
@@ -21,24 +21,51 @@
       "remark": "도착"
     },
     {
-      "dt": "202612200327",
-      "time": "0327",
+      "dt": "202612200320",
+      "time": "0320",
       "airline": "대한항공",
       "flightId": "KE164",
       "origin": "장가계",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200351",
+      "time": "0351",
+      "airline": "대한항공",
+      "flightId": "KE738",
+      "origin": "오사카/ 간사이",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200408",
+      "time": "0408",
+      "airline": "대한항공",
+      "flightId": "KE146",
+      "origin": "장사",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612200411",
+      "time": "0411",
+      "airline": "제주항공",
+      "flightId": "7C2104",
+      "origin": "마닐라",
       "dest": "인천",
       "remark": ""
     }
   ],
   "departures": [
     {
-      "dt": "202612200250",
-      "time": "0250",
+      "dt": "202612200307",
+      "time": "0307",
       "airline": "스쿠트 항공",
       "flightId": "TR873Y",
       "origin": "인천",
       "dest": "싱가포르",
-      "remark": "지연"
+      "remark": "출발"
     }
   ]
 }
