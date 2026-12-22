@@ -1,935 +1,242 @@
 {
   "airport": "ICN",
-  "updatedAt": "2026-12-22T13:19:44+09:00",
+  "updatedAt": "2026-12-23T03:58:21+09:00",
   "arrivals": [
     {
-      "dt": "202612221252",
-      "time": "1252",
-      "airline": "에어마카오",
-      "flightId": "NX822",
-      "origin": "마카오",
+      "dt": "202612230329",
+      "time": "0329",
+      "airline": "비엣젯항공",
+      "flightId": "VJ978",
+      "origin": "푸꾸옥",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "dt": "202612221252",
-      "time": "1252",
-      "airline": "트리니티항공",
-      "flightId": "TW342",
-      "origin": "나고야",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221252",
-      "time": "1252",
+      "dt": "202612230337",
+      "time": "0337",
       "airline": "대한항공",
-      "flightId": "KE1408",
-      "origin": "김해",
+      "flightId": "KE164",
+      "origin": "장가계",
       "dest": "인천",
       "remark": "도착"
     },
     {
-      "dt": "202612221253",
-      "time": "1253",
-      "airline": "산동항공",
-      "flightId": "SC4611",
-      "origin": "칭다오",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221255",
-      "time": "1255",
-      "airline": "이스타항공",
-      "flightId": "ZE646",
-      "origin": "후쿠오카",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221256",
-      "time": "1256",
-      "airline": "중국동방항공",
-      "flightId": "MU2017",
-      "origin": "웨이하이",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221257",
-      "time": "1257",
-      "airline": "중국남방항공",
-      "flightId": "CZ3089",
-      "origin": "선전",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221257",
-      "time": "1257",
-      "airline": "중국국제항공",
-      "flightId": "CA143",
-      "origin": "옌지(연길)",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221259",
-      "time": "1259",
-      "airline": "진에어",
-      "flightId": "LJ448",
-      "origin": "후쿠오카",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221300",
-      "time": "1300",
-      "airline": "중국동방항공",
-      "flightId": "MU5021",
-      "origin": "시안",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221303",
-      "time": "1303",
-      "airline": "중국남방항공",
-      "flightId": "CZ337",
-      "origin": "광저우",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221303",
-      "time": "1303",
-      "airline": "중국국제항공",
-      "flightId": "CA401",
-      "origin": "청두/톈푸",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221310",
-      "time": "1310",
-      "airline": "중국남방항공",
-      "flightId": "CZ6073",
-      "origin": "옌지(연길)",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221311",
-      "time": "1311",
+      "dt": "202612230402",
+      "time": "0402",
       "airline": "대한항공",
-      "flightId": "KE2172",
-      "origin": "고베",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221312",
-      "time": "1312",
-      "airline": "대한항공",
-      "flightId": "KE744",
-      "origin": "나고야",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221318",
-      "time": "1318",
-      "airline": "에어서울",
-      "flightId": "RS298",
-      "origin": "다카마쓰",
-      "dest": "인천",
-      "remark": "착륙"
-    },
-    {
-      "dt": "202612221318",
-      "time": "1318",
-      "airline": "트리니티항공",
-      "flightId": "TW302",
+      "flightId": "KE738",
       "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221319",
-      "time": "1319",
-      "airline": "진에어",
-      "flightId": "LJ314",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221319",
-      "time": "1319",
-      "airline": "산동항공",
-      "flightId": "SC8003",
-      "origin": "지난",
-      "dest": "인천",
-      "remark": "도착"
-    },
-    {
-      "dt": "202612221321",
-      "time": "1321",
-      "airline": "대한항공",
-      "flightId": "KE842",
-      "origin": "칭다오",
-      "dest": "인천",
-      "remark": "착륙"
-    },
-    {
-      "dt": "202612221321",
-      "time": "1321",
-      "airline": "사천항공",
-      "flightId": "3U3973",
-      "origin": "청두/톈푸",
-      "dest": "인천",
-      "remark": "착륙"
-    },
-    {
-      "dt": "202612221324",
-      "time": "1324",
-      "airline": "집에어",
-      "flightId": "ZG043",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "착륙"
-    },
-    {
-      "dt": "202612221324",
-      "time": "1324",
-      "airline": "제주항공",
-      "flightId": "7C1182",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": "착륙"
-    },
-    {
-      "dt": "202612221325",
-      "time": "1325",
-      "airline": "대한항공",
-      "flightId": "KE970",
-      "origin": "프라하",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221335",
-      "time": "1335",
+      "dt": "202612230404",
+      "time": "0404",
+      "airline": "대한항공",
+      "flightId": "KE696",
+      "origin": "카트만두",
+      "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612230407",
+      "time": "0407",
+      "airline": "진에어",
+      "flightId": "LJ082",
+      "origin": "다낭",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230407",
+      "time": "0407",
+      "airline": "대한항공",
+      "flightId": "KE864",
+      "origin": "베이징/서우두",
+      "dest": "인천",
+      "remark": "착륙"
+    },
+    {
+      "dt": "202612230410",
+      "time": "0410",
+      "airline": "투르크메니스탄",
+      "flightId": "T5677",
+      "origin": "아쉬가바트",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230415",
+      "time": "0415",
+      "airline": "대한항공",
+      "flightId": "KE756",
+      "origin": "도쿄/하네다",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230423",
+      "time": "0423",
+      "airline": "대한항공",
+      "flightId": "KE894",
+      "origin": "상하이/푸동",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230423",
+      "time": "0423",
+      "airline": "대한항공",
+      "flightId": "KE146",
+      "origin": "장사",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230424",
+      "time": "0424",
+      "airline": "제주항공",
+      "flightId": "7C2104",
+      "origin": "마닐라",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230425",
+      "time": "0425",
+      "airline": "대한항공",
+      "flightId": "KE076",
+      "origin": "밴쿠버",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230430",
+      "time": "0430",
       "airline": "피치항공",
-      "flightId": "MM705",
-      "origin": "오사카/ 간사이",
+      "flightId": "MM809",
+      "origin": "도쿄/하네다",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221338",
-      "time": "1338",
+      "dt": "202612230431",
+      "time": "0431",
       "airline": "대한항공",
-      "flightId": "KE872",
-      "origin": "다롄(대련)",
+      "flightId": "KE012",
+      "origin": "로스앤젤레스",
       "dest": "인천",
-      "remark": "지연"
+      "remark": ""
     },
     {
-      "dt": "202612221339",
-      "time": "1339",
+      "dt": "202612230435",
+      "time": "0435",
+      "airline": "대한항공",
+      "flightId": "KE028",
+      "origin": "샌프란시스코",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230435",
+      "time": "0435",
+      "airline": "대한항공",
+      "flightId": "KE752",
+      "origin": "도쿄/하네다",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230438",
+      "time": "0438",
+      "airline": "베트남항공",
+      "flightId": "VN440",
+      "origin": "나트랑",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230439",
+      "time": "0439",
       "airline": "이스타항공",
-      "flightId": "ZE610",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221340",
-      "time": "1340",
-      "airline": "에어부산",
-      "flightId": "BX224",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221342",
-      "time": "1342",
-      "airline": "대한항공",
-      "flightId": "KE2186",
-      "origin": "오카야마",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221342",
-      "time": "1342",
-      "airline": "대한항공",
-      "flightId": "KE852",
-      "origin": "베이징/서우두",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221348",
-      "time": "1348",
-      "airline": "심천항공",
-      "flightId": "ZH633",
-      "origin": "선전",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221348",
-      "time": "1348",
-      "airline": "대한항공",
-      "flightId": "KE854",
-      "origin": "베이징/서우두",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221349",
-      "time": "1349",
-      "airline": "홍콩항공",
-      "flightId": "HX628",
-      "origin": "홍콩",
-      "dest": "인천",
-      "remark": "지연"
-    },
-    {
-      "dt": "202612221351",
-      "time": "1351",
-      "airline": "진에어",
-      "flightId": "LJ212",
-      "origin": "도쿄/나리타",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221351",
-      "time": "1351",
-      "airline": "제주항공",
-      "flightId": "7C8502",
-      "origin": "웨이하이",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221351",
-      "time": "1351",
-      "airline": "제주항공",
-      "flightId": "7C1304",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221352",
-      "time": "1352",
-      "airline": "대한항공",
-      "flightId": "KE2198",
-      "origin": "니가타",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221353",
-      "time": "1353",
-      "airline": "이스타항공",
-      "flightId": "ZE612",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221353",
-      "time": "1353",
-      "airline": "에어부산",
-      "flightId": "BX328",
-      "origin": "오사카/ 간사이",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221354",
-      "time": "1354",
-      "airline": "대한항공",
-      "flightId": "KE938",
-      "origin": "비엔나",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221354",
-      "time": "1354",
-      "airline": "캐세이퍼시픽항공",
-      "flightId": "CX410",
+      "flightId": "ZE862",
       "origin": "홍콩",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221355",
-      "time": "1355",
+      "dt": "202612230442",
+      "time": "0442",
+      "airline": "에어부산",
+      "flightId": "BX104",
+      "origin": "나트랑",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230447",
+      "time": "0447",
       "airline": "대한항공",
-      "flightId": "KE2164",
-      "origin": "미야자키",
+      "flightId": "KE2008",
+      "origin": "홍콩",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221355",
-      "time": "1355",
+      "dt": "202612230448",
+      "time": "0448",
       "airline": "대한항공",
-      "flightId": "KE810",
-      "origin": "톈진",
+      "flightId": "KE086",
+      "origin": "뉴욕/존에프케네디",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221357",
-      "time": "1357",
-      "airline": "이스타항공",
-      "flightId": "ZE606",
-      "origin": "도쿄/나리타",
+      "dt": "202612230452",
+      "time": "0452",
+      "airline": "파라타항공",
+      "flightId": "WE202",
+      "origin": "다낭",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221357",
-      "time": "1357",
+      "dt": "202612230455",
+      "time": "0455",
+      "airline": "아에로멕시코",
+      "flightId": "AM090",
+      "origin": "몬테레이",
+      "dest": "인천",
+      "remark": ""
+    },
+    {
+      "dt": "202612230456",
+      "time": "0456",
       "airline": "대한항공",
-      "flightId": "KE724",
-      "origin": "오사카/ 간사이",
+      "flightId": "KE658",
+      "origin": "방콕/수완나품",
       "dest": "인천",
       "remark": ""
     },
     {
-      "dt": "202612221404",
-      "time": "1404",
-      "airline": "트리니티항공",
-      "flightId": "TW280",
-      "origin": "오키나와",
+      "dt": "202612230458",
+      "time": "0458",
+      "airline": "비엣젯항공",
+      "flightId": "VJ976",
+      "origin": "푸꾸옥",
       "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221404",
-      "time": "1404",
-      "airline": "대한항공",
-      "flightId": "KE832",
-      "origin": "선양(심양)",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221406",
-      "time": "1406",
-      "airline": "대한항공",
-      "flightId": "KE956",
-      "origin": "이스탄불",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221407",
-      "time": "1407",
-      "airline": "중국동방항공",
-      "flightId": "MU2073",
-      "origin": "베이징/다싱",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221411",
-      "time": "1411",
-      "airline": "제주항공",
-      "flightId": "7C1202",
-      "origin": "나고야",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221413",
-      "time": "1413",
-      "airline": "제주항공",
-      "flightId": "7C1502",
-      "origin": "삿포로",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221418",
-      "time": "1418",
-      "airline": "산동항공",
-      "flightId": "SC4613",
-      "origin": "칭다오",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221418",
-      "time": "1418",
-      "airline": "트리니티항공",
-      "flightId": "TW204",
-      "origin": "후쿠오카",
-      "dest": "인천",
-      "remark": ""
-    },
-    {
-      "dt": "202612221419",
-      "time": "1419",
-      "airline": "대한항공",
-      "flightId": "KE904",
-      "origin": "파리/샤를드골",
-      "dest": "인천",
-      "remark": ""
+      "remark": "지연"
     }
   ],
   "departures": [
     {
-      "dt": "202612221249",
-      "time": "1249",
-      "airline": "대한항공",
-      "flightId": "KE109",
+      "dt": "202612230420",
+      "time": "0420",
+      "airline": "비엣젯항공",
+      "flightId": "VJ979",
       "origin": "인천",
-      "dest": "항저우",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221254",
-      "time": "1254",
-      "airline": "진에어",
-      "flightId": "LJ281",
-      "origin": "인천",
-      "dest": "고베",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221255",
-      "time": "1255",
-      "airline": "중국동방항공",
-      "flightId": "MU5042",
-      "origin": "인천",
-      "dest": "상하이/푸동",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221258",
-      "time": "1258",
-      "airline": "대한항공",
-      "flightId": "KE873",
-      "origin": "인천",
-      "dest": "다롄(대련)",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221259",
-      "time": "1259",
-      "airline": "대한항공",
-      "flightId": "KE843",
-      "origin": "인천",
-      "dest": "칭다오",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221302",
-      "time": "1302",
-      "airline": "중국국제항공",
-      "flightId": "CA172",
-      "origin": "인천",
-      "dest": "톈진",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221302",
-      "time": "1302",
-      "airline": "대한항공",
-      "flightId": "KE497",
-      "origin": "인천",
-      "dest": "델리",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221302",
-      "time": "1302",
-      "airline": "대한항공",
-      "flightId": "KE117",
-      "origin": "인천",
-      "dest": "옌지(연길)",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221305",
-      "time": "1305",
-      "airline": "집에어",
-      "flightId": "ZG046",
-      "origin": "인천",
-      "dest": "도쿄/나리타",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221306",
-      "time": "1306",
-      "airline": "제주항공",
-      "flightId": "7C1703",
-      "origin": "인천",
-      "dest": "마쓰야마",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221309",
-      "time": "1309",
-      "airline": "대한항공",
-      "flightId": "KE015",
-      "origin": "인천",
-      "dest": "로스앤젤레스",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221310",
-      "time": "1310",
-      "airline": "중국국제항공",
-      "flightId": "CA124",
-      "origin": "인천",
-      "dest": "베이징/서우두",
-      "remark": "탑승마감"
-    },
-    {
-      "dt": "202612221311",
-      "time": "1311",
-      "airline": "대한항공",
-      "flightId": "KE859",
-      "origin": "인천",
-      "dest": "베이징/서우두",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221311",
-      "time": "1311",
-      "airline": "중국동방항공",
-      "flightId": "MU2034",
-      "origin": "인천",
-      "dest": "칭다오",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221312",
-      "time": "1312",
-      "airline": "중국남방항공",
-      "flightId": "CZ688",
-      "origin": "인천",
-      "dest": "창춘",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221313",
-      "time": "1313",
-      "airline": "대한항공",
-      "flightId": "KE769",
-      "origin": "인천",
-      "dest": "삿포로",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221313",
-      "time": "1313",
-      "airline": "제주항공",
-      "flightId": "7C1513",
-      "origin": "인천",
-      "dest": "하코다테",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221314",
-      "time": "1314",
-      "airline": "에어서울",
-      "flightId": "RS353",
-      "origin": "인천",
-      "dest": "오사카/ 간사이",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221315",
-      "time": "1315",
-      "airline": "대한항공",
-      "flightId": "KE779",
-      "origin": "인천",
-      "dest": "후쿠오카",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221315",
-      "time": "1315",
-      "airline": "에어서울",
-      "flightId": "RS275",
-      "origin": "인천",
-      "dest": "도쿄/나리타",
+      "dest": "푸꾸옥",
       "remark": "지연"
-    },
-    {
-      "dt": "202612221315",
-      "time": "1315",
-      "airline": "샤먼항공",
-      "flightId": "MF872",
-      "origin": "인천",
-      "dest": "샤먼",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221316",
-      "time": "1316",
-      "airline": "루프트한자 독일항공",
-      "flightId": "LH713",
-      "origin": "인천",
-      "dest": "프랑크푸르트",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221318",
-      "time": "1318",
-      "airline": "트리니티항공",
-      "flightId": "TW605",
-      "origin": "인천",
-      "dest": "지난",
-      "remark": "출발"
-    },
-    {
-      "dt": "202612221320",
-      "time": "1320",
-      "airline": "에어프레미아",
-      "flightId": "YP101",
-      "origin": "인천",
-      "dest": "로스앤젤레스",
-      "remark": "탑승마감"
-    },
-    {
-      "dt": "202612221320",
-      "time": "1320",
-      "airline": "몽골항공",
-      "flightId": "OM302",
-      "origin": "인천",
-      "dest": "신 울란바타르",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221320",
-      "time": "1320",
-      "airline": "제주항공",
-      "flightId": "7C1801",
-      "origin": "인천",
-      "dest": "오키나와",
-      "remark": "탑승마감"
-    },
-    {
-      "dt": "202612221325",
-      "time": "1325",
-      "airline": "트리니티항공",
-      "flightId": "TW671",
-      "origin": "인천",
-      "dest": "가오슝",
-      "remark": "탑승마감"
-    },
-    {
-      "dt": "202612221325",
-      "time": "1325",
-      "airline": "대한항공",
-      "flightId": "KE711",
-      "origin": "인천",
-      "dest": "도쿄/나리타",
-      "remark": "탑승마감"
-    },
-    {
-      "dt": "202612221335",
-      "time": "1335",
-      "airline": "중국국제항공",
-      "flightId": "CA140",
-      "origin": "인천",
-      "dest": "항저우",
-      "remark": "탑승중"
-    },
-    {
-      "dt": "202612221335",
-      "time": "1335",
-      "airline": "대한항공",
-      "flightId": "KE2005",
-      "origin": "인천",
-      "dest": "홍콩",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221335",
-      "time": "1335",
-      "airline": "제주항공",
-      "flightId": "7C1621",
-      "origin": "인천",
-      "dest": "고베",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221340",
-      "time": "1340",
-      "airline": "제주항공",
-      "flightId": "7C1617",
-      "origin": "인천",
-      "dest": "히로시마",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221340",
-      "time": "1340",
-      "airline": "중국남방항공",
-      "flightId": "CZ684",
-      "origin": "인천",
-      "dest": "하얼빈",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221340",
-      "time": "1340",
-      "airline": "중국남방항공",
-      "flightId": "CZ3066",
-      "origin": "인천",
-      "dest": "장사",
-      "remark": "마감예정"
-    },
-    {
-      "dt": "202612221345",
-      "time": "1345",
-      "airline": "중국남방항공",
-      "flightId": "CZ3090",
-      "origin": "인천",
-      "dest": "선전",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221350",
-      "time": "1350",
-      "airline": "대한항공",
-      "flightId": "KE2027",
-      "origin": "인천",
-      "dest": "타이베이",
-      "remark": "탑승중"
-    },
-    {
-      "dt": "202612221350",
-      "time": "1350",
-      "airline": "캐세이퍼시픽항공",
-      "flightId": "CX453",
-      "origin": "인천",
-      "dest": "홍콩",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221355",
-      "time": "1355",
-      "airline": "대한항공",
-      "flightId": "KE955",
-      "origin": "인천",
-      "dest": "이스탄불",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221400",
-      "time": "1400",
-      "airline": "중국동방항공",
-      "flightId": "MU2018",
-      "origin": "인천",
-      "dest": "웨이하이",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221400",
-      "time": "1400",
-      "airline": "중국국제항공",
-      "flightId": "CA440",
-      "origin": "인천",
-      "dest": "충칭",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221400",
-      "time": "1400",
-      "airline": "버진 애틀랜틱 항공",
-      "flightId": "VS209",
-      "origin": "인천",
-      "dest": "런던/히드로",
-      "remark": "지연"
-    },
-    {
-      "dt": "202612221400",
-      "time": "1400",
-      "airline": "산동항공",
-      "flightId": "SC4612",
-      "origin": "인천",
-      "dest": "칭다오",
-      "remark": "탑승중"
-    },
-    {
-      "dt": "202612221405",
-      "time": "1405",
-      "airline": "대한항공",
-      "flightId": "KE931",
-      "origin": "인천",
-      "dest": "로마",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221405",
-      "time": "1405",
-      "airline": "에어마카오",
-      "flightId": "NX821",
-      "origin": "인천",
-      "dest": "마카오",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221410",
-      "time": "1410",
-      "airline": "제주항공",
-      "flightId": "7C1393",
-      "origin": "인천",
-      "dest": "오사카/ 간사이",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221410",
-      "time": "1410",
-      "airline": "트리니티항공",
-      "flightId": "TW335",
-      "origin": "인천",
-      "dest": "고베",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221410",
-      "time": "1410",
-      "airline": "진에어",
-      "flightId": "LJ299",
-      "origin": "인천",
-      "dest": "다카마쓰",
-      "remark": "탑승준비"
-    },
-    {
-      "dt": "202612221410",
-      "time": "1410",
-      "airline": "에어 프랑스",
-      "flightId": "AF267",
-      "origin": "인천",
-      "dest": "파리/샤를드골",
-      "remark": "지연"
-    },
-    {
-      "dt": "202612221415",
-      "time": "1415",
-      "airline": "대한항공",
-      "flightId": "KE2031",
-      "origin": "인천",
-      "dest": "타이중/칭촨강",
-      "remark": "탑승준비"
     }
   ]
 }
